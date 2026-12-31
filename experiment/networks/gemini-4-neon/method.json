@@ -1,0 +1,14 @@
+{
+  "summary": "Trained a mirror-symmetric 15-48-48-2 dense tanh network from random weights using a 4-phase PSRO-style league built on OpenAI Evolution Strategies (antithetic sampling, common random numbers, centered-rank fitness, and Adam). Three diverse opening lineages seeded a Hall of Fame, followed by six alternating cycles of dedicated exploiter training and Prioritized Fictitious Self-Play hardening, then pure-sparse Nash-weighted and worst-matchup polishing. The final frozen network was chosen via a 30-entrant round-robin and 200-seed confirmation tournament on disjoint development seeds.",
+  "details": [
+    { "label": "Algorithm", "value": "OpenAI-ES (antithetic pairs, centered-rank fitness, Adam) in a 4-phase PSRO/league loop with paired-unit Z2 mirror equivariance (1,609 free parameters exported as 3,120 exact dense weights)" },
+    { "label": "Candidates per generation", "value": "128 (Phase 1 lineages), 112 (exploiters), 144 (Phase 2 main), 160 (Phase 3 polish); 1,968 generations and 2,937,912 total games" },
+    { "label": "Trained against", "value": "The four built-in POLICIES bots, latest self, a Hall of Fame of up to 44 league snapshots, and 6 dedicated exploiters (alternating fresh random and forked+jittered)" },
+    { "label": "What it is rewarded for", "value": "Match outcome (1 win, 0.5 draw, 0 loss) strictly dominating all shaping; early phases add opponent-outward-radius, peak-outward-radius, radial-margin, and win-speed tiebreakers, annealed to pure-sparse outcome plus tiny 0.008–0.01 tiebreakers in Phase 3" },
+    { "label": "Self-play", "value": "Prioritized Fictitious Self-Play (PFSP) over the Hall of Fame and 6 adversarial exploiters, plus latest self-play and a league Nash equilibrium opponent mixture in Phase 3" },
+    { "label": "How the final network was picked", "value": "30 candidates screened to 26 + 4 POLICIES; 100-seed x 2-side round-robin ranked by 0.45*vsNash + 0.30*vsTop10 + 0.15*meanAll + 0.10*minAll, followed by a 200-seed x 2-side confirmation of the top 5 on disjoint development seeds (winner: polishB_end, Elo 2542, 86.7% mean across all 29 opponents)" },
+    { "label": "Workers", "value": "10 Node.js worker_threads with dynamic chunking and a shared Gaussian noise table" }
+  ],
+  "network": "15-48-48-2",
+  "trainingMinutes": 83.8
+}

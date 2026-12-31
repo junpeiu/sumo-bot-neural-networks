@@ -1,0 +1,35 @@
+{
+  "summary": "A small dense network starts from random weights and learns a steering prior from synthetic sensor examples. Population-based evolution then improves it through matches against the four practice bots and a diverse archive of its own previous networks. Development-seed tournaments select the frozen entry.",
+  "details": [
+    {
+      "label": "Algorithm",
+      "value": "Synthetic controller distillation with Adam, then elitist population evolution with multi-scale Gaussian mutation and occasional weighted crossover."
+    },
+    {
+      "label": "Candidates per generation",
+      "value": "48 normally; 8 initial founders; periodic archive reinsertion adds up to 8 candidates."
+    },
+    {
+      "label": "Trained against",
+      "value": "Dummy, Charger, Circler, Guardian, and only this run’s own networks."
+    },
+    {
+      "label": "What it is rewarded for",
+      "value": "Win = 1, draw = 0.5, loss = 0; a 0.012-weight tie-break favors faster wins and central position in draws."
+    },
+    {
+      "label": "Self-play",
+      "value": "96-network historical reservoir/recent archive; each generation includes 8 sampled historical opponents, 3 recent networks and the current champion."
+    },
+    {
+      "label": "How the final network was picked",
+      "value": "Successive development-seed tournaments against practice bots, historical networks and finalist snapshots; no final seeds used for selection."
+    },
+    {
+      "label": "Workers",
+      "value": "8 Node child processes; automatic wall-clock deadline of 89 minutes."
+    }
+  ],
+  "network": "15-24-2",
+  "trainingMinutes": 86.48066666666666
+}

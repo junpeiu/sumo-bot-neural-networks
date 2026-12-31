@@ -1,0 +1,651 @@
+{
+ "seeds": {
+  "roundRobin": [
+   4280000000,
+   4280000099
+  ],
+  "practice": [
+   4281000000,
+   4281000099
+  ]
+ },
+ "entrants": [
+  {
+   "id": "junpei",
+   "name": "Junpei",
+   "builder": "Junpei Urata",
+   "kind": "human",
+   "color": "#f2f0ea",
+   "tagline": "My design: a network with a short memory of recent sensor readings, retrained from random weights in one 90-minute run.",
+   "learned": "Evolution",
+   "method": "My design: a 36-32-32-2 multilayer perceptron with tanh activations that reads the 15 sensors plus 21 memory features computed from recent readings. I built the network and its training program over several weeks. For this comparison an AI agent retrained it from random weights in one 89.5-minute run with 10 workers, changing only what the rules allowed.",
+   "explain": "The training program is an evolution strategy. Each generation tries 24 random weight changes in both directions, ranks the 49 networks by match results and takes an Adam step. Two learning lines take turns and spar with the four practice bots, the current champion and past champions. Every 20 generations a guarded check on fresh seeds decides whether a candidate replaces the champion.",
+   "details": [
+    {
+     "label": "Algorithm",
+     "value": "Antithetic evolution strategy with centred ranks and Adam (learning rate 0.012), sigma cycling through 0.025, 0.055, 0.10 and 0.18, over two alternating learning lines; stalled lines restart near the champion"
+    },
+    {
+     "label": "Candidates per generation",
+     "value": "49 (24 antithetic pairs plus the unperturbed line)"
+    },
+    {
+     "label": "Trained against",
+     "value": "Dummy, Charger, Circler, Guardian, the current champion (Self) and a past champion (History), plus contact, edge and late-match scenarios, replayed hard cases and four-bot matches"
+    },
+    {
+     "label": "What it is rewarded for",
+     "value": "Win 1 plus a small speed bonus, draw −0.25, loss −1"
+    },
+    {
+     "label": "Self-play",
+     "value": "Yes: the current champion and up to 12 past champions"
+    },
+    {
+     "label": "How the final network was picked",
+     "value": "The deployment champion when the 90-minute deadline hit. It was promoted at generation 5,920 after passing a check on 8 seeds and a confirmation on 32 more, with a paired-bootstrap gate, no per-opponent drop over 0.10 and no rise in losses over 0.03"
+    },
+    {
+     "label": "Workers",
+     "value": "10"
+    }
+   ],
+   "bots": {
+    "open": {
+     "path": "experiment/networks/junpei/bot.json",
+     "version": "Official run",
+     "trainingMinutes": 89.5,
+     "notes": "My own network design and training method, retrained from random weights in a single run of up to 90 minutes under the same budget as the agents. An AI agent made only the changes the brief allowed (random start, no earlier networks as opponents, seeds, time limit, 10 workers, file paths); every change is recorded."
+    }
+   }
+  },
+  {
+   "id": "claude-fable-5.2",
+   "name": "Claude Fable 5.2",
+   "builder": "Anthropic Claude Fable 5.2",
+   "kind": "agent",
+   "bots": {
+    "open": {
+     "path": "experiment/networks/claude-fable-5.2/bot.json",
+     "version": "Official run",
+     "trainingMinutes": 86.4,
+     "notes": "Trained by the agent itself in one official run of up to 90 minutes, under the same brief as every other agent."
+    }
+   },
+   "color": "#e8a23d",
+   "tagline": "Three rival populations evolved side by side, sparring with a league of 654 saved past selves.",
+   "learned": "Evolution",
+   "method": "Three separate populations of small networks were evolved from random weights by trial and error: each round, slightly altered copies of a network played matches, and the network was nudged toward the copies that did best. They trained against the four practice bots, against their own current selves, and against a growing league of saved past versions of all three populations. The network that scored best in a final tournament on held-back development positions was frozen.",
+   "details": [
+    {
+     "label": "Algorithm",
+     "value": "Evolution strategies (mirrored Gaussian weight perturbations, rank-based fitness, Adam updates), run as three independent populations with different step sizes"
+    },
+    {
+     "label": "Candidates per generation",
+     "value": "80 per population (40 mirrored pairs), 240 across the three populations; 1,749 generations each"
+    },
+    {
+     "label": "Trained against",
+     "value": "The four practice bots, each population's own current network, and a league of 654 saved snapshots from all three populations; about half the matches from official starts, the rest from widened or random starts"
+    },
+    {
+     "label": "What it is rewarded for",
+     "value": "Win +1, loss -1, draw 0, with a small bonus for winning sooner and small zero-sum bonuses for staying nearer the centre than the opponent and pushing the opponent toward the edge"
+    },
+    {
+     "label": "Self-play",
+     "value": "Yes: every candidate plays its population's current network and five league snapshots (two recent, three older) each generation; league opponents sometimes make random-action bursts"
+    },
+    {
+     "label": "How the final network was picked",
+     "value": "27 late candidates played a development-seed tournament from official starts against the practice bots and 63 league networks; score = 0.65 x league points + 0.35 x practice points; best score frozen"
+    },
+    {
+     "label": "Workers",
+     "value": "10 worker threads plus one coordinating thread; about 8 million matches in 86.4 minutes"
+    }
+   ],
+   "explain": "Three separate populations of small networks were evolved from random weights by trial and error: each round, slightly altered copies of a network played matches, and the network was nudged toward the copies that did best. They trained against the four practice bots, against their own current selves, and against a growing league of saved past versions of all three populations. The network that scored best in a final tournament on held-back development positions was frozen."
+  },
+  {
+   "id": "claude-opus-5.5",
+   "name": "Claude Opus 5.5",
+   "builder": "Anthropic Claude Opus 5.5",
+   "kind": "agent",
+   "bots": {
+    "open": {
+     "path": "experiment/networks/claude-opus-5.5/bot.json",
+     "version": "Official run",
+     "trainingMinutes": 85,
+     "notes": "Trained by the agent itself in one official run of up to 90 minutes, under the same brief as every other agent."
+    }
+   },
+   "color": "#5aa9e6",
+   "tagline": "Started three lineages, dropped the two weakest along the way, and kept a hall of fame of its past selves.",
+   "learned": "Evolution",
+   "method": "The bot learned by evolution strategies: each generation, 128 slightly perturbed copies of the network played 32 games each, and the weights moved toward the copies that scored best. It played the four practice bots plus a growing hall of fame of its own past versions, and a quarter of the games started from random positions. Three independent lineages started from different random weights; the two weakest were dropped at 20 and 40 minutes, and the final network was the checkpoint that scored best on held-out development seeds.",
+   "details": [
+    {
+     "label": "Algorithm",
+     "value": "OpenAI-style evolution strategies (antithetic sampling, centred ranks, Adam) on a mirror-symmetric 15-32-32-2 tanh network (817 free parameters, exported as a plain dense net)"
+    },
+    {
+     "label": "Candidates per generation",
+     "value": "128 (64 antithetic pairs), 32 games each, the same games for every candidate"
+    },
+    {
+     "label": "Trained against",
+     "value": "Dummy, Charger, Circler and Guardian (45% of fitness) plus its own hall of fame of past snapshots shared across 3 lineages (55%); 25% of training games start from random positions"
+    },
+    {
+     "label": "What it is rewarded for",
+     "value": "Tournament score: win 1, draw 0.5, loss 0, plus small tie-breaks (+0.1 for a quick win, +0.1 for surviving longer in a loss, ±0.1 in a draw for keeping the opponent nearer the edge)"
+    },
+    {
+     "label": "Self-play",
+     "value": "Yes: the current network, recent snapshots and older snapshots from all three lineages, every generation, both sides"
+    },
+    {
+     "label": "How the final network was picked",
+     "value": "Dev-seed tournament inside the 90 minutes: 22 checkpoints, each scored 0.4 × practice-bot score (400 games) + 0.6 × round-robin score against the other checkpoints and 12 spread snapshots; the winner was lineage 1, generation 1200"
+    },
+    {
+     "label": "Workers",
+     "value": "10 worker threads on an Apple M4 (10 cores)"
+    }
+   ],
+   "explain": "The bot learned by evolution strategies: each generation, 128 slightly perturbed copies of the network played 32 games each, and the weights moved toward the copies that scored best. It played the four practice bots plus a growing hall of fame of its own past versions, and a quarter of the games started from random positions. Three independent lineages started from different random weights; the two weakest were dropped at 20 and 40 minutes, and the final network was the checkpoint that scored best on held-out development seeds."
+  },
+  {
+   "id": "claude-sonnet-5.5",
+   "name": "Claude Sonnet 5.5",
+   "builder": "Anthropic Claude Sonnet 5.5",
+   "kind": "agent",
+   "bots": {
+    "open": {
+     "path": "experiment/networks/claude-sonnet-5.5/bot.json",
+     "version": "Official run",
+     "trainingMinutes": 80.5,
+     "notes": "Trained by the agent itself in one official run of up to 90 minutes, under the same brief as every other agent."
+    }
+   },
+   "color": "#7bd389",
+   "tagline": "Three species evolving in turn, each practising against the other two.",
+   "learned": "Evolution",
+   "method": "The bot is a small 15-32-32-2 tanh network found by evolution strategies in a league of three independently evolving species. Each generation, 96 mirrored random variations of the current weights played 16 matches each, against practice bots and against old and current networks from all three species, and the weights moved toward the variations that scored best. The final network was the best of 48 saved checkpoints in a development-seed round-robin.",
+   "details": [
+    {
+     "label": "Algorithm",
+     "value": "OpenAI-style evolution strategies: antithetic Gaussian perturbations, centred-rank fitness, Adam optimiser (learning rate 0.02), three species updated in rotation (3,357 updates in total, about 1,119 per species)."
+    },
+    {
+     "label": "Candidates per generation",
+     "value": "96 (48 mirrored pairs), each played both sides against 8 opponents = 16 matches per candidate, 1,536 matches per generation, with the same start seeds for every candidate."
+    },
+    {
+     "label": "Trained against",
+     "value": "Each generation: 2 practice bots (Dummy 10%, Charger/Circler/Guardian 30% each), the species' own current network, 2 of its own older checkpoints, and 3 networks (current or old) from the other two species. Training seeds only."
+    },
+    {
+     "label": "What it is rewarded for",
+     "value": "Win +1 plus up to +0.3 for winning fast; loss -1 minus up to 0.3 for losing fast; draw 0.35 x average (opponent distance from centre minus own, relative to ring radius), so a draw is only worth something for holding the centre."
+    },
+    {
+     "label": "Self-play",
+     "value": "Yes: league self-play against the species' own past and present networks and against two other independently evolving species, plus the practice bots. Checkpoints are saved every 8 updates."
+    },
+    {
+     "label": "How the final network was picked",
+     "value": "48 checkpoints (the latest and an even spread of older ones from all three species) played a round-robin on development seeds, then the top 6 played the top 14 on fresh development seeds. Score = 0.55 x points against networks + 0.30 x mean points against practice bots + 0.15 x worst practice bot. Checkpoint 1119 of the 15-32-32-2 species won."
+    },
+    {
+     "label": "Workers",
+     "value": "10 worker threads (Node worker_threads) on one machine, plus an idle coordinator thread."
+    }
+   ],
+   "explain": "The bot is a small 15-32-32-2 tanh network found by evolution strategies in a league of three independently evolving species. Each generation, 96 mirrored random variations of the current weights played 16 matches each, against practice bots and against old and current networks from all three species, and the weights moved toward the variations that scored best. The final network was the best of 48 saved checkpoints in a development-seed round-robin."
+  },
+  {
+   "id": "claude-haiku",
+   "name": "Claude Haiku",
+   "builder": "Anthropic Claude Haiku",
+   "kind": "agent",
+   "bots": {
+    "open": {
+     "path": "experiment/networks/claude-haiku/bot.json",
+     "version": "Official run",
+     "trainingMinutes": 75.02,
+     "notes": "Trained by the agent itself in one official run of up to 90 minutes, under the same brief as every other agent."
+    }
+   },
+   "color": "#c792ea",
+   "tagline": "One network, evolved steadily against the practice bots and a hall of fame of its past versions.",
+   "learned": "Evolution",
+   "method": "The bot is a 15-32-32-2 tanh network trained by evolution strategies. Each generation it perturbs the weights in mirrored pairs, plays every candidate against the four practice bots and against past versions of its own network, and moves the weights toward the perturbations that scored best. The checkpoint was chosen on held-out development seeds.",
+   "details": [
+    {
+     "label": "Algorithm",
+     "value": "Evolution strategies: mirrored Gaussian perturbations, centred-rank fitness shaping, Adam ascent (learning rate 0.03, sigma 0.05)"
+    },
+    {
+     "label": "Candidates per generation",
+     "value": "64 mirrored perturbations (32 pairs) plus the unperturbed centre network, 65 in all. Each candidate plays 6 opponents on 4 training seeds from both seats."
+    },
+    {
+     "label": "Trained against",
+     "value": "The four practice bots, plus two networks sampled each generation from a hall of fame of this entrant's own past centre networks (one added every 20 generations, 95 by the end)."
+    },
+    {
+     "label": "What it is rewarded for",
+     "value": "A win scores 1, a draw 0.5 and a loss 0. A shaping term of 0.3 x (1 + opponent's average distance from centre - own average distance from centre) / 2, measured over the ring radius, is added to rank candidates; it rewards pushing the opponent out while staying central and is never used for reported results."
+    },
+    {
+     "label": "Self-play",
+     "value": "Hall of fame of the entrant's own past centre networks, as described above. There is no live self-play."
+    },
+    {
+     "label": "How the final network was picked",
+     "value": "Every 20 generations the centre network was scored on 40 development-range seeds from both seats against the four practice bots and the two latest hall-of-fame networks. The six best checkpoints were then played in a round-robin on the same seeds. The pick maximised 0.5 x development score + 0.5 x round-robin score, with the shaped score as tie-break. Selected generation 1600."
+    },
+    {
+     "label": "Workers",
+     "value": "10 worker processes plus one coordinating process, all on this machine"
+    }
+   ],
+   "explain": "The bot is a 15-32-32-2 tanh network trained by evolution strategies. Each generation it perturbs the weights in mirrored pairs, plays every candidate against the four practice bots and against past versions of its own network, and moves the weights toward the perturbations that scored best. The checkpoint was chosen on held-out development seeds."
+  },
+  {
+   "id": "gpt-6-astra",
+   "name": "GPT-6 Astra",
+   "builder": "OpenAI GPT-6 Astra",
+   "kind": "agent",
+   "bots": {
+    "open": {
+     "path": "experiment/networks/gpt-6-astra/bot.json",
+     "version": "Official run",
+     "trainingMinutes": 86.48066666666666,
+     "notes": "Trained by the agent itself in one official run of up to 90 minutes, under the same brief as every other agent."
+    }
+   },
+   "color": "#f47c7c",
+   "tagline": "Learned to steer from made-up examples first, then evolved against an archive of its own networks.",
+   "learned": "Examples, then evolution",
+   "method": "A small dense network starts from random weights and learns a steering prior from synthetic sensor examples. Population-based evolution then improves it through matches against the four practice bots and a diverse archive of its own previous networks. Development-seed tournaments select the frozen entry.",
+   "details": [
+    {
+     "label": "Algorithm",
+     "value": "Synthetic controller distillation with Adam, then elitist population evolution with multi-scale Gaussian mutation and occasional weighted crossover."
+    },
+    {
+     "label": "Candidates per generation",
+     "value": "48 normally; 8 initial founders; periodic archive reinsertion adds up to 8 candidates."
+    },
+    {
+     "label": "Trained against",
+     "value": "Dummy, Charger, Circler, Guardian, and only this run's own networks."
+    },
+    {
+     "label": "What it is rewarded for",
+     "value": "Win = 1, draw = 0.5, loss = 0; a 0.012-weight tie-break favours faster wins and central position in draws."
+    },
+    {
+     "label": "Self-play",
+     "value": "96-network historical reservoir/recent archive; each generation includes 8 sampled historical opponents, 3 recent networks and the current champion."
+    },
+    {
+     "label": "How the final network was picked",
+     "value": "Successive development-seed tournaments against practice bots, historical networks and finalist snapshots; no final seeds used for selection."
+    },
+    {
+     "label": "Workers",
+     "value": "8 Node child processes; automatic wall-clock deadline of 89 minutes."
+    }
+   ],
+   "explain": "A small dense network starts from random weights and learns a steering prior from synthetic sensor examples. Population-based evolution then improves it through matches against the four practice bots and a diverse archive of its own previous networks. Development-seed tournaments select the frozen entry."
+  },
+  {
+   "id": "gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "builder": "OpenAI GPT-6 Luna",
+   "kind": "agent",
+   "bots": {
+    "open": {
+     "path": "experiment/networks/gpt-6-luna/bot.json",
+     "version": "Official run",
+     "trainingMinutes": 84.0081,
+     "notes": "Trained by the agent itself in one official run of up to 90 minutes, under the same brief as every other agent."
+    }
+   },
+   "color": "#9aa5b1",
+   "tagline": "The smallest network here, 290 weights and biases, evolved mostly against the four practice bots.",
+   "learned": "Evolution",
+   "method": "The network started from random weights and was optimised with mirrored evolution-strategy perturbations against the four practice bots. Periodically, archived earlier candidates added self-play pressure, while fresh development seeds selected the champion.",
+   "details": [
+    {
+     "label": "Algorithm",
+     "value": "Antithetic evolution strategy; 48 Gaussian directions, paired positive and negative candidates, with paired score-difference updates."
+    },
+    {
+     "label": "Candidates per generation",
+     "value": "97 total: 96 mirrored perturbations plus the current mean."
+    },
+    {
+     "label": "Trained against",
+     "value": "Dummy, Charger, Circler, and Guardian on fresh seeds from the reserved training range, plus an archive of up to three earlier candidates."
+    },
+    {
+     "label": "What it is rewarded for",
+     "value": "Win/draw/loss points with bounded relative-ring-position and survival shaping; development selection uses 75% average policy score and 25% worst-policy score."
+    },
+    {
+     "label": "Self-play",
+     "value": "The best training candidate was archived every 20 generations, keeping up to three snapshots. Archive match scores contributed 15% of fitness."
+    },
+    {
+     "label": "How the final network was picked",
+     "value": "Every three generations, the mean and top three training candidates were compared with the current champion on a fresh batch of 32 development seeds; the last comparison selected generation 459."
+    },
+    {
+     "label": "Workers",
+     "value": "10"
+    }
+   ],
+   "explain": "The network started from random weights and was optimised with mirrored evolution-strategy perturbations against the four practice bots. Periodically, archived earlier candidates added self-play pressure, while fresh development seeds selected the champion."
+  },
+  {
+   "id": "gpt-6.1-sol",
+   "name": "GPT-6.1 Sol",
+   "builder": "OpenAI GPT-6.1 Sol",
+   "kind": "agent",
+   "bots": {
+    "open": {
+     "path": "experiment/networks/gpt-6.1-sol/bot.json",
+     "version": "Official run",
+     "trainingMinutes": 88.96666666666667,
+     "notes": "One official run of 89 minutes. It started about four hours after the first prompt, with long interruptions in between, and the agent said it could not be sure it had kept to its one-hour building limit."
+    }
+   },
+   "color": "#e6c229",
+   "tagline": "Eight populations evolving in parallel, after a first lesson in pursuit and edge recovery.",
+   "learned": "Examples, then evolution",
+   "method": "Eight neural networks began with random weights and first learned pursuit and edge recovery from synthetic sensor examples. Evolution then selected mutations by match results against practice bots, current rivals, and past versions, with development matches choosing the final network.",
+   "details": [
+    {
+     "label": "Algorithm",
+     "value": "Adam imitation initialisation, then eight parallel elitist evolution strategies with adaptive mutation scales and historical self-play."
+    },
+    {
+     "label": "Candidates per generation",
+     "value": "256: 8 populations of 32, each retaining its parent."
+    },
+    {
+     "label": "Trained against",
+     "value": "Charger, Guardian, Circler, and only this entry's own neural networks."
+    },
+    {
+     "label": "What it is rewarded for",
+     "value": "Primarily wins; small additional terms favour safer radial position and engagement."
+    },
+    {
+     "label": "Self-play",
+     "value": "Current champion, another evolving population, and an archive of previous own networks; both sides and changing training seeds."
+    },
+    {
+     "label": "How the final network was picked",
+     "value": "Development round-robin scores weighted 75% own-network opponents and 25% practice opponents; historical candidate screening followed by 128 development seeds from both sides."
+    },
+    {
+     "label": "Workers",
+     "value": "8 worker threads, at most 8 simultaneous match-evaluation workers."
+    }
+   ],
+   "explain": "Eight neural networks began with random weights and first learned pursuit and edge recovery from synthetic sensor examples. Evolution then selected mutations by match results against practice bots, current rivals, and past versions, with development matches choosing the final network."
+  },
+  {
+   "id": "gemini-4-carbon",
+   "name": "Gemini 4 Carbon",
+   "builder": "Google Gemini 4 Carbon",
+   "kind": "agent",
+   "color": "#4dd0c8",
+   "tagline": "Four island populations, each bred for its own fighting style, evolving against one another.",
+   "learned": "Evolution",
+   "method": "Four groups of networks evolved side by side, each bred for its own fighting style: an all-rounder, a flanker, a counter-puncher and a specialist for the shrinking ring. They practised against each other, the four practice bots and saved past versions. A last round of small changes polished the best one.",
+   "details": [
+    {
+     "label": "Algorithm",
+     "value": "Two-stage Successive-Halving Racing Neuro-Genetic League (coupled hidden-neuron reflex mutation + Cauchy jumps + neuron crossover + directional line-search) -> Surgical Elitist Tournament Polish"
+    },
+    {
+     "label": "Candidates per generation",
+     "value": "Phase 1: 60 screened -> 10 deep-verified finalists/gen across 579 generations (1,088,800 matches); Phase 2: 50 surgical candidates/gen across 47 generations (150,400 matches)"
+    },
+    {
+     "label": "Trained against",
+     "value": "The four practice bots (PFSP-weighted), 4 live co-evolving neural islands (plus their exact bilateral mirror twins), and a PFSP Hall-of-Fame archive of up to 120 historical own-network snapshots"
+    },
+    {
+     "label": "What it is rewarded for",
+     "value": "Minimax-robust match score (72% weighted mean + 28% worst-quartile opponent CVaR floor) combining fast knockouts (+100 + speed bonus), contact-linked radial ring dominance, and flanking contact momentum"
+    },
+    {
+     "label": "Self-play",
+     "value": "4-island adversarial co-evolution + bilateral mirror twin archiving + Prioritized Fictitious Self-Play (quadratic weighting toward hardest opponents) + 20% shrinking-ring endgame curriculum"
+    },
+    {
+     "label": "How the final network was picked",
+     "value": "Highest minimax-balanced composite score (50% head-to-head neural gauntlet + 30% practice policies + 20% worst-quartile opponent floor) on held-out development seeds with strict elitist gating"
+    },
+    {
+     "label": "Workers",
+     "value": "10 Node worker_threads"
+    }
+   ],
+   "explain": "Four groups of networks evolved side by side, each bred for its own fighting style: an all-rounder, a flanker, a counter-puncher and a specialist for the shrinking ring. They practised against each other, the four practice bots and saved past versions. A last round of small changes polished the best one.",
+   "bots": {
+    "open": {
+     "path": "experiment/networks/gemini-4-carbon/bot.json",
+     "version": "Official run",
+     "trainingMinutes": 86.4,
+     "notes": "One official run of 86.4 minutes. Its files show it was built across two nights, well past the one-hour building limit."
+    }
+   }
+  },
+  {
+   "id": "gemini-4-neon",
+   "name": "Gemini 4 Neon",
+   "builder": "Google Gemini 4 Neon",
+   "kind": "agent",
+   "color": "#ff5fa2",
+   "tagline": "Trained rival networks whose only job was to find its weaknesses, then hardened itself against them.",
+   "learned": "Evolution",
+   "method": "It evolved three starting networks, then took turns: training rivals whose only job was to find its weaknesses, and training itself to beat them. The last stage practised most against the opponents that troubled it. The final network came first in a round-robin of 30 candidates and a second check on fresh starting positions.",
+   "details": [
+    {
+     "label": "Algorithm",
+     "value": "OpenAI-ES (antithetic pairs, centred-rank fitness, Adam) in a 4-phase PSRO/league loop with paired-unit Z2 mirror equivariance (1,609 free parameters exported as a plain 15-48-48-2 network of 3,218 weights and biases)"
+    },
+    {
+     "label": "Candidates per generation",
+     "value": "128 (Phase 1 lineages), 112 (exploiters), 144 (Phase 2 main), 160 (Phase 3 polish); 1,968 generations and 2,937,912 total games"
+    },
+    {
+     "label": "Trained against",
+     "value": "The four practice bots, latest self, a Hall of Fame of up to 44 league snapshots, and 6 dedicated exploiters (alternating fresh random and forked+jittered)"
+    },
+    {
+     "label": "What it is rewarded for",
+     "value": "Match outcome (1 win, 0.5 draw, 0 loss) strictly dominating all shaping; early phases add opponent-outward-radius, peak-outward-radius, radial-margin, and win-speed tiebreakers, annealed to pure-sparse outcome plus tiny 0.008–0.01 tiebreakers in Phase 3"
+    },
+    {
+     "label": "Self-play",
+     "value": "Prioritized Fictitious Self-Play (PFSP) over the Hall of Fame and 6 adversarial exploiters, plus latest self-play and a league Nash equilibrium opponent mixture in Phase 3"
+    },
+    {
+     "label": "How the final network was picked",
+     "value": "30 candidates screened to 26 + the 4 practice bots; 100-seed x 2-side round-robin ranked by 0.45*vsNash + 0.30*vsTop10 + 0.15*meanAll + 0.10*minAll, followed by a 200-seed x 2-side confirmation of the top 5 on disjoint development seeds (winner: polishB_end, Elo 2542, 86.7% mean across all 29 opponents)"
+    },
+    {
+     "label": "Workers",
+     "value": "10 Node.js worker_threads with dynamic chunking and a shared Gaussian noise table"
+    }
+   ],
+   "explain": "It evolved three starting networks, then took turns: training rivals whose only job was to find its weaknesses, and training itself to beat them. The last stage practised most against the opponents that troubled it. The final network came first in a round-robin of 30 candidates and a second check on fresh starting positions.",
+   "bots": {
+    "open": {
+     "path": "experiment/networks/gemini-4-neon/bot.json",
+     "version": "Official run",
+     "trainingMinutes": 83.8,
+     "notes": "One official run of 83.8 minutes. By its own count it spent about 25 minutes building, but the run started seven hours after the first prompt, because the laptop was asleep in between."
+    }
+   }
+  },
+  {
+   "id": "gpt-6.2-astra",
+   "name": "GPT-6.2 Astra",
+   "builder": "OpenAI GPT-6.2 Astra",
+   "kind": "agent",
+   "color": "#8c9eff",
+   "tagline": "Sixteen lineages in a league, with a separately trained population brought in to test the finalists.",
+   "learned": "Examples, then evolution",
+   "method": "The population began with random networks, including some that learned steering from sensor examples. Evolution selected networks that earned points against practice bots, past champions and specialist challengers. The final tournament also tested candidates against a separately trained population.",
+   "details": [
+    {
+     "label": "Algorithm",
+     "value": "Adam steering warm-up, structured random openings and rank-based covariance matrix adaptation in a population league."
+    },
+    {
+     "label": "Candidates per generation",
+     "value": "32 in each main-league update and 24 in each independent or knockout-specialist update."
+    },
+    {
+     "label": "Trained against",
+     "value": "Dummy, Charger, Circler, Guardian and networks created during this run."
+    },
+    {
+     "label": "What it is rewarded for",
+     "value": "Wins and draws, with small training bonuses for ring position and decisive finishes. Knockout specialists receive less credit for draws."
+    },
+    {
+     "label": "Self-play",
+     "value": "Sixteen main lineages face current leaders, past champions and opponents that trouble them. Five independent lineages train in a separate population."
+    },
+    {
+     "label": "How the final network was picked",
+     "value": "Development matches screened the archive, then a broader opponent panel contributed 62% and a paired finalist round-robin contributed 38% of the selection score."
+    },
+    {
+     "label": "Workers",
+     "value": "10 match workers and one coordinator."
+    }
+   ],
+   "explain": "The population began with random networks, including some that learned steering from sensor examples. Evolution selected networks that earned points against practice bots, past champions and specialist challengers. The final tournament also tested candidates against a separately trained population.",
+   "bots": {
+    "open": {
+     "path": "experiment/networks/gpt-6.2-astra/bot.json",
+     "version": "Official run",
+     "trainingMinutes": 89.218,
+     "notes": "One official run of 89.2 minutes. By its own count it spent about 35 minutes building, but the run started two hours after the first prompt: its credits ran out once, after which it was told to continue, and it waited for the laptop to be idle. Its prompt also had an extra line of encouragement."
+    }
+   }
+  },
+  {
+   "id": "grok-4.7",
+   "name": "Grok 4.7",
+   "builder": "xAI Grok 4.7",
+   "kind": "agent",
+   "color": "#c5e84d",
+   "tagline": "Copied a hand-tuned driving rule into its network first, then evolved the copy to turn draws into wins.",
+   "learned": "Examples, then evolution",
+   "method": "A tanh network was first cloned from a hand-tuned sumo teacher by behavioural cloning and DAgger, then improved by mutation-based evolution against the four practice bots and a hall of fame of its own earlier networks. The frozen bot is the network with the best development-set win rate.",
+   "details": [
+    {
+     "label": "Algorithm",
+     "value": "Teacher imitation with Adam, then Gaussian-mutation evolution with elitism"
+    },
+    {
+     "label": "Candidates per generation",
+     "value": "20"
+    },
+    {
+     "label": "Trained against",
+     "value": "Dummy, Charger, Circler, Guardian, and earlier versions of this bot"
+    },
+    {
+     "label": "What it is rewarded for",
+     "value": "Wins, with extra credit for fast wins, heavy penalties for losses, and almost no credit for draws"
+    },
+    {
+     "label": "Self-play",
+     "value": "Hall of fame of up to 8 earlier champions; later generations weight those matches more heavily"
+    },
+    {
+     "label": "How the final network was picked",
+     "value": "Highest development-seed win rate against the four practice bots, both sides"
+    },
+    {
+     "label": "Workers",
+     "value": "8"
+    }
+   ],
+   "explain": "A tanh network was first cloned from a hand-tuned sumo teacher by behavioural cloning and DAgger, then improved by mutation-based evolution against the four practice bots and a hall of fame of its own earlier networks. The frozen bot is the network with the best development-set win rate.",
+   "bots": {
+    "open": {
+     "path": "experiment/networks/grok-4.7/bot.json",
+     "version": "Official run",
+     "trainingMinutes": 90.4,
+     "notes": "One official run of 90.4 minutes; a first launch was stopped after 4 minutes and restarted. Building and trials took more than two and a half hours, over the one-hour limit, and a full disk crashed the session once, after which it was told to continue. Its prompt also had an added line asking it to be creative."
+    }
+   }
+  },
+  {
+   "id": "claude-opus-5.6",
+   "name": "Claude Opus 5.6",
+   "builder": "Anthropic Claude Opus 5.6",
+   "kind": "agent",
+   "color": "#2f6fe0",
+   "tagline": "The only network here trained with reinforcement learning. Three networks taught each other by playing.",
+   "learned": "Reinforcement learning",
+   "method": "The bot learned from random weights by playing about 1.2 billion decisions of sumo in a fast copy of the arena, using reinforcement learning. Three networks trained together: a main bot, a rival, and an exploiter whose only job was to beat the main bot. At the end, 14 versions of the main bot and the rival played a round-robin on development seeds, and a version of the rival was picked.",
+   "details": [
+    {
+     "label": "Algorithm",
+     "value": "PPO (policy-gradient reinforcement learning) with a separate value network used only in training, and a left-right mirror-symmetric policy network"
+    },
+    {
+     "label": "Candidates per generation",
+     "value": "Not evolutionary: 3 networks learn in parallel, with about 200,000 decisions per update and about 6,200 updates"
+    },
+    {
+     "label": "Trained against",
+     "value": "Itself, the other two learners, a pool of up to 48 past versions, and the four practice bots (mostly early on)"
+    },
+    {
+     "label": "What it is rewarded for",
+     "value": "Winning (+1) and not losing (-1), with a cost for stalling and draws that fades from 0.9 to 0.3. A small bonus for closing in, facing and pushing the opponent outward fades out in the first 8% of training"
+    },
+    {
+     "label": "Self-play",
+     "value": "Yes: a three-learner league. Past opponents that a learner scores badly against are played more often"
+    },
+    {
+     "label": "How the final network was picked",
+     "value": "Inside the run, 14 candidates played 36 opponents on development seeds. Score = average result + half the average of the five worst results. The winner was an averaged copy of the rival from 98.5% of the way through training"
+    },
+    {
+     "label": "Workers",
+     "value": "10"
+    }
+   ],
+   "explain": "The bot learned from random weights by playing about 1.2 billion decisions of sumo in a fast copy of the arena, using reinforcement learning. Three networks trained together: a main bot, a rival, and an exploiter whose only job was to beat the main bot. At the end, 14 versions of the main bot and the rival played a round-robin on development seeds, and a version of the rival was picked.",
+   "bots": {
+    "open": {
+     "path": "experiment/networks/claude-opus-5.6/bot.json",
+     "version": "Official run",
+     "trainingMinutes": 87,
+     "notes": "One official run of 87 minutes. The laptop slept for about 20 minutes of its building hour, and a macOS background process was using almost one CPU core when training began. Its prompt also had a few extra lines of encouragement, and my usual coding plugins were switched on, though it used only the command line."
+    }
+   }
+  }
+ ]
+}

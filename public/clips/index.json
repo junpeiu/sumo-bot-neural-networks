@@ -1,0 +1,146 @@
+{
+ "fps": 30,
+ "clips": {
+  "junpei|gemini-4-carbon|4280000052|1": {
+   "file": "clips/junpei-vs-gemini-4-carbon-4280000052-1.mp4",
+   "seconds": 7.77
+  },
+  "junpei|gemini-4-neon|4280000079|1": {
+   "file": "clips/junpei-vs-gemini-4-neon-4280000079-1.mp4",
+   "seconds": 29.23
+  },
+  "junpei|claude-fable-5.2|4280000001|0": {
+   "file": "clips/junpei-vs-claude-fable-5.2-4280000001-0.mp4",
+   "seconds": 46.5
+  },
+  "claude-fable-5.2|gpt-6-luna|4280000021|0": {
+   "file": "clips/claude-fable-5.2-vs-gpt-6-luna-4280000021-0.mp4",
+   "seconds": 6.03
+  },
+  "claude-opus-5.5|gpt-6-luna|4280000051|0": {
+   "file": "clips/claude-opus-5.5-vs-gpt-6-luna-4280000051-0.mp4",
+   "seconds": 6.33
+  },
+  "junpei|claude-opus-5.5|4280000000|0": {
+   "file": "clips/junpei-vs-claude-opus-5.5-4280000000-0.mp4",
+   "seconds": 46.5
+  },
+  "claude-sonnet-5.5|gpt-6-luna|4280000039|1": {
+   "file": "clips/claude-sonnet-5.5-vs-gpt-6-luna-4280000039-1.mp4",
+   "seconds": 10.23
+  },
+  "junpei|claude-sonnet-5.5|4280000000|0": {
+   "file": "clips/junpei-vs-claude-sonnet-5.5-4280000000-0.mp4",
+   "seconds": 46.5
+  },
+  "claude-haiku|gpt-6-luna|4280000080|0": {
+   "file": "clips/claude-haiku-vs-gpt-6-luna-4280000080-0.mp4",
+   "seconds": 8.03
+  },
+  "claude-haiku|gpt-6.1-sol|4280000068|1": {
+   "file": "clips/claude-haiku-vs-gpt-6.1-sol-4280000068-1.mp4",
+   "seconds": 15.33
+  },
+  "junpei|claude-haiku|4280000000|0": {
+   "file": "clips/junpei-vs-claude-haiku-4280000000-0.mp4",
+   "seconds": 46.5
+  },
+  "gpt-6-astra|gpt-6.1-sol|4280000045|0": {
+   "file": "clips/gpt-6-astra-vs-gpt-6.1-sol-4280000045-0.mp4",
+   "seconds": 30.13
+  },
+  "junpei|gpt-6-astra|4280000000|0": {
+   "file": "clips/junpei-vs-gpt-6-astra-4280000000-0.mp4",
+   "seconds": 46.5
+  },
+  "junpei|gpt-6-luna|4280000043|1": {
+   "file": "clips/junpei-vs-gpt-6-luna-4280000043-1.mp4",
+   "seconds": 41.2
+  },
+  "junpei|gpt-6-luna|4280000008|1": {
+   "file": "clips/junpei-vs-gpt-6-luna-4280000008-1.mp4",
+   "seconds": 44.77
+  },
+  "gpt-6.1-sol|gemini-4-carbon|4280000000|0": {
+   "file": "clips/gpt-6.1-sol-vs-gemini-4-carbon-4280000000-0.mp4",
+   "seconds": 4.87
+  },
+  "junpei|gpt-6.1-sol|4280000000|0": {
+   "file": "clips/junpei-vs-gpt-6.1-sol-4280000000-0.mp4",
+   "seconds": 46.5
+  },
+  "gpt-6-luna|gemini-4-carbon|4280000001|1": {
+   "file": "clips/gpt-6-luna-vs-gemini-4-carbon-4280000001-1.mp4",
+   "seconds": 40.3
+  },
+  "claude-fable-5.2|gemini-4-carbon|4280000049|0": {
+   "file": "clips/claude-fable-5.2-vs-gemini-4-carbon-4280000049-0.mp4",
+   "seconds": 46.5
+  },
+  "gpt-6.1-sol|gemini-4-neon|4280000035|1": {
+   "file": "clips/gpt-6.1-sol-vs-gemini-4-neon-4280000035-1.mp4",
+   "seconds": 13.73
+  },
+  "junpei|gemini-4-neon|4280000000|0": {
+   "file": "clips/junpei-vs-gemini-4-neon-4280000000-0.mp4",
+   "seconds": 46.5
+  },
+  "gpt-6-luna|gpt-6.2-astra|4280000073|1": {
+   "file": "clips/gpt-6-luna-vs-gpt-6.2-astra-4280000073-1.mp4",
+   "seconds": 14.9
+  },
+  "claude-sonnet-5.5|gpt-6.2-astra|4280000015|1": {
+   "file": "clips/claude-sonnet-5.5-vs-gpt-6.2-astra-4280000015-1.mp4",
+   "seconds": 22.2
+  },
+  "junpei|gpt-6.2-astra|4280000000|0": {
+   "file": "clips/junpei-vs-gpt-6.2-astra-4280000000-0.mp4",
+   "seconds": 46.5
+  },
+  "gpt-6-astra|grok-4.7|4280000027|0": {
+   "file": "clips/gpt-6-astra-vs-grok-4.7-4280000027-0.mp4",
+   "seconds": 24.73
+  },
+  "gpt-6-astra|grok-4.7|4280000094|1": {
+   "file": "clips/gpt-6-astra-vs-grok-4.7-4280000094-1.mp4",
+   "seconds": 25
+  },
+  "gpt-6-luna|grok-4.7|4280000003|1": {
+   "file": "clips/gpt-6-luna-vs-grok-4.7-4280000003-1.mp4",
+   "seconds": 5.4
+  },
+  "junpei|grok-4.7|4280000000|0": {
+   "file": "clips/junpei-vs-grok-4.7-4280000000-0.mp4",
+   "seconds": 46.5
+  },
+  "junpei|claude-opus-5.6|4280000098|0": {
+   "file": "clips/junpei-vs-claude-opus-5.6-4280000098-0.mp4",
+   "seconds": 5.03
+  },
+  "claude-fable-5.2|claude-opus-5.6|4280000046|0": {
+   "file": "clips/claude-fable-5.2-vs-claude-opus-5.6-4280000046-0.mp4",
+   "seconds": 4.47
+  },
+  "claude-opus-5.5|claude-opus-5.6|4280000014|1": {
+   "file": "clips/claude-opus-5.5-vs-claude-opus-5.6-4280000014-1.mp4",
+   "seconds": 34.43
+  },
+  "claude-sonnet-5.5|claude-opus-5.6|4280000033|0": {
+   "file": "clips/claude-sonnet-5.5-vs-claude-opus-5.6-4280000033-0.mp4",
+   "seconds": 4.8
+  },
+  "grok-4.7|claude-opus-5.6|4280000024|1": {
+   "file": "clips/grok-4.7-vs-claude-opus-5.6-4280000024-1.mp4",
+   "seconds": 4.23
+  },
+  "claude-opus-5.5|claude-opus-5.6|4280000018|1": {
+   "file": "clips/claude-opus-5.5-vs-claude-opus-5.6-4280000018-1.mp4",
+   "seconds": 44.43
+  },
+  "junpei|claude-opus-5.6|4280000000|0": {
+   "file": "clips/junpei-vs-claude-opus-5.6-4280000000-0.mp4",
+   "seconds": 46.5
+  }
+ },
+ "rendered": "2026-12-26T00:23:15.749Z"
+}

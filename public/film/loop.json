@@ -1,0 +1,97 @@
+{
+ "rendered": "2026-12-25T17:56:11.000Z",
+ "fps": 30,
+ "frames": 2042,
+ "files": {
+  "hd": "loop-1080.mp4",
+  "sd": "loop-720.mp4"
+ },
+ "poster": "loop.jpg",
+ "track": "loop-track.json",
+ "matches": [
+  {
+   "id": "match0",
+   "a": "junpei",
+   "b": "gemini-4-neon",
+   "aSlot": 1,
+   "seed": 4280000009,
+   "names": [
+    "Gemini 4 Neon",
+    "Junpei"
+   ],
+   "colors": [
+    "#ff5fa2",
+    "#f2f0ea"
+   ],
+   "winner": "a",
+   "time": 17.667,
+   "note": "My network against an agent's: Junpei won in 17.7 s",
+   "left": "gemini-4-neon",
+   "start": 0,
+   "end": 601
+  },
+  {
+   "id": "match1",
+   "a": "junpei",
+   "b": "claude-opus-5.6",
+   "aSlot": 1,
+   "seed": 4280000096,
+   "names": [
+    "Claude Opus 5.6",
+    "Junpei"
+   ],
+   "colors": [
+    "#2f6fe0",
+    "#f2f0ea"
+   ],
+   "winner": "b",
+   "time": 4.833,
+   "note": "First place against second. Claude Opus 5.6 won in 4.8 s",
+   "left": "claude-opus-5.6",
+   "start": 602,
+   "end": 818
+  },
+  {
+   "id": "match2",
+   "a": "claude-haiku",
+   "b": "gpt-6.1-sol",
+   "aSlot": 0,
+   "seed": 4280000019,
+   "names": [
+    "Claude Haiku",
+    "GPT-6.1 Sol"
+   ],
+   "colors": [
+    "#c792ea",
+    "#e6c229"
+   ],
+   "winner": "b",
+   "time": 16.033,
+   "note": "Two agents' networks: GPT-6.1 Sol won in 16.0 s",
+   "left": "claude-haiku",
+   "start": 819,
+   "end": 1371
+  },
+  {
+   "id": "match3",
+   "a": "claude-opus-5.5",
+   "b": "gpt-6.2-astra",
+   "aSlot": 0,
+   "seed": 4280000010,
+   "names": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra"
+   ],
+   "colors": [
+    "#5aa9e6",
+    "#8c9eff"
+   ],
+   "winner": "b",
+   "time": 37.667,
+   "note": "Undecided at 30 s; GPT-6.2 Astra won at 37.7 s, after the ring had narrowed",
+   "left": "claude-opus-5.5",
+   "start": 1372,
+   "end": 2041
+  }
+ ]
+}

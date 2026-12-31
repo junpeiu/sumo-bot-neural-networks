@@ -1,0 +1,311 @@
+/* landing: the last section, a full window seen from behind the visitor's robot */
+.chapter.turn {
+  position: relative;
+  isolation: isolate;
+  align-items: stretch;
+  min-height: max(100dvh, 660px);
+  padding-block: 112px clamp(var(--s6), 7vh, var(--s8));
+}
+.turn-pic {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  container-type: size;
+  background: var(--bg);
+  /* the film above melts into it */
+  mask-image: linear-gradient(transparent, #000 calc(0.1px + 24% * var(--melt, 1)));
+}
+/* fills the section like object-fit: cover, so the rival can be placed in percent */
+.turn-frame {
+  position: absolute;
+  --shape: calc(2400 / 1350);
+  width: max(100cqw, 100cqh * var(--shape));
+  aspect-ratio: var(--shape);
+  left: calc((100cqw - max(100cqw, 100cqh * var(--shape))) * 0.72);
+  top: calc((100cqh - max(100cqh, 100cqw / var(--shape))) * 0.6);
+  transform: scale(1.09);
+  transform-origin: 72% 70%;
+  transition: transform 2.6s var(--ease);
+}
+.turn.in .turn-frame {
+  transform: none;
+}
+.turn-frame picture img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.turn-frame .rival {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+}
+.turn-frame .rival.on {
+  opacity: 1;
+}
+.turn-frame .rival.quick {
+  transition: none;
+}
+/* shade behind the words, and a soft landing into the footer */
+.turn-pic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(11, 13, 16, 0.4), transparent 24%),
+    linear-gradient(transparent 84%, var(--bg)),
+    linear-gradient(90deg, rgba(11, 13, 16, 0.78), rgba(11, 13, 16, 0.5) 34%, transparent 62%);
+}
+.turn-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(var(--s6), 7vh, var(--s8));
+  width: min(520px, 100%);
+}
+.turn h2 {
+  font-size: clamp(4.25rem, 10.4vw, 10.5rem);
+  font-weight: var(--w-head);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  text-shadow: 0 4px 60px rgba(11, 13, 16, 0.55);
+}
+.turn-head p {
+  margin-top: var(--s5);
+  max-width: 44ch;
+  text-wrap: pretty;
+  font-size: var(--fs-heading);
+  line-height: 1.45;
+  color: rgba(242, 240, 234, 0.88);
+  text-shadow: 0 1px 14px rgba(11, 13, 16, 0.8);
+}
+/* one dot per network, from first place to last */
+.rivals {
+  display: flex;
+  margin: 0 -10px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.rivals label {
+  flex: 1 1 0;
+  max-width: 40px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.rivals input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.rivals i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bot);
+  box-shadow: 0 0 0 0 transparent;
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+.rivals label:hover i {
+  transform: scale(1.25);
+}
+.rivals :is(input:checked + i, .lit i) {
+  transform: scale(1.25);
+  box-shadow:
+    0 0 0 4px rgba(11, 13, 16, 0.75),
+    0 0 0 6px var(--text);
+}
+.rivals:has(.lit) label:not(.lit) i {
+  transform: none;
+  box-shadow: none;
+}
+.rivals input:focus-visible + i {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+}
+.rival-ends {
+  display: flex;
+  justify-content: space-between;
+  max-width: calc(var(--n) * 40px - 20px); /* as wide as the dots above */
+  font-size: var(--fs-micro);
+  color: rgba(242, 240, 234, 0.7);
+}
+.rival-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s3);
+  margin-top: var(--s4);
+  color: rgba(242, 240, 234, 0.78);
+  font-size: var(--fs-small);
+}
+.rival-now b {
+  font: var(--w-head) var(--fs-title) / var(--lh-title) var(--display);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+/* narrow: always two lines, so the dots stay under the finger whichever name is chosen */
+@media (max-width: 620px) {
+  .rival-now span {
+    flex-basis: 100%;
+  }
+}
+.turn-go .cta {
+  align-items: center;
+  gap: var(--s4);
+  margin-top: var(--s5);
+}
+.turn-start {
+  padding: 18px 34px;
+  font-size: var(--fs-heading);
+}
+.turn-key {
+  color: rgba(242, 240, 234, 0.78);
+  font-size: var(--fs-small);
+}
+.turn-key kbd {
+  display: inline-block;
+  min-width: 30px;
+  margin-left: var(--s1);
+  padding: 6px 8px;
+  text-align: center;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 3px;
+  background: rgba(11, 13, 16, 0.6);
+  font: var(--fs-small) / 1.2 var(--mono);
+  color: var(--text);
+}
+.turn-also {
+  margin-top: var(--s5);
+  max-width: 46ch;
+  font-size: var(--fs-small);
+  color: rgba(242, 240, 234, 0.72);
+}
+@media (pointer: coarse) {
+  .turn-key {
+    display: none;
+  }
+}
+/* the dots end before the rival robot starts */
+@media (min-aspect-ratio: 1001/1000) {
+  .rivals {
+    max-width: calc(42vw + 20px);
+  }
+  .rival-ends {
+    max-width: min(var(--n) * 40px - 20px, 42vw);
+  }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 3/2) {
+  .turn-frame {
+    left: calc((100cqw - max(100cqw, 100cqh * var(--shape))) * 0.45);
+  }
+}
+/* phones and tall windows: the title over the sky, the choice over the mat, the robots in between */
+@media (max-aspect-ratio: 1/1) {
+  .chapter.turn {
+    padding-block: 96px var(--s6);
+  }
+  .turn-frame {
+    --shape: calc(1080 / 2000);
+    left: calc((100cqw - max(100cqw, 100cqh * var(--shape))) * 0.55);
+    transform-origin: 50% 60%;
+  }
+  .turn-pic::after {
+    background: linear-gradient(
+      rgba(11, 13, 16, 0.62),
+      rgba(11, 13, 16, 0.42) 26%,
+      transparent 42%,
+      transparent 62%,
+      rgba(11, 13, 16, 0.8) 80%,
+      var(--bg)
+    );
+  }
+  .turn-copy {
+    justify-content: space-between;
+    width: 100%;
+    max-width: 560px;
+  }
+  .turn-head p {
+    margin-top: var(--s4);
+    font-size: var(--fs-body);
+  }
+  .turn h2 {
+    font-size: clamp(3.75rem, 19vw, 8rem);
+  }
+  .turn-start {
+    flex: 1;
+    text-align: center;
+  }
+  /* the menu's Matches page says the same */
+  .turn-also {
+    display: none;
+  }
+}
+/* short phones: everything closer together, and the robots a little higher */
+@media (max-aspect-ratio: 1/1) and (max-height: 720px) {
+  .chapter.turn {
+    min-height: max(100dvh, 620px);
+    padding-block: 88px var(--s4);
+  }
+  .turn-frame {
+    top: calc((100cqh - max(100cqh, 100cqw / var(--shape))) * 0.6 - 6cqh);
+  }
+  .turn h2 {
+    font-size: clamp(3.25rem, 17vw, 8rem);
+  }
+  .turn-head p {
+    margin-top: var(--s3);
+  }
+  .rival-now {
+    margin-top: var(--s2);
+  }
+  .turn-go .cta {
+    margin-top: var(--s4);
+  }
+}
+/* phones held sideways */
+@media (max-height: 520px) and (min-aspect-ratio: 1001/1000) {
+  .chapter.turn {
+    min-height: 100dvh;
+    padding-block: 76px var(--s4);
+  }
+  .turn-copy {
+    gap: var(--s3);
+  }
+  .turn h2 {
+    font-size: 3.25rem;
+  }
+  .turn-head p {
+    margin-top: var(--s2);
+    font-size: var(--fs-small);
+  }
+  .rival-now,
+  .turn-go .cta {
+    margin-top: var(--s2);
+  }
+  .turn-start {
+    padding: 12px 26px;
+    font-size: var(--fs-body);
+  }
+  .turn-also,
+  .rival-ends {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turn-frame {
+    transform: none;
+  }
+  .turn-frame,
+  .turn-frame .rival,
+  .rivals i {
+    transition: none;
+  }
+}

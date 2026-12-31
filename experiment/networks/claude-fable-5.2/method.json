@@ -1,0 +1,14 @@
+{
+  "summary": "Three separate populations of small networks were evolved from random weights by trial and error: each round, slightly altered copies of a network played matches, and the network was nudged toward the copies that did best. They trained against the four practice bots, against their own current selves, and against a growing league of saved past versions of all three populations. The network that scored best in a final tournament on held-back development positions was frozen.",
+  "details": [
+    { "label": "Algorithm", "value": "Evolution strategies (mirrored Gaussian weight perturbations, rank-based fitness, Adam updates), run as three independent populations with different step sizes" },
+    { "label": "Candidates per generation", "value": "80 per population (40 mirrored pairs), 240 across the three populations; 1,749 generations each" },
+    { "label": "Trained against", "value": "The four practice bots, each population's own current network, and a league of 654 saved snapshots from all three populations; about half the matches from official starts, the rest from widened or random starts" },
+    { "label": "What it is rewarded for", "value": "Win +1, loss -1, draw 0, with a small bonus for winning sooner and small zero-sum bonuses for staying nearer the centre than the opponent and pushing the opponent toward the edge" },
+    { "label": "Self-play", "value": "Yes: every candidate plays its population's current network and five league snapshots (two recent, three older) each generation; league opponents sometimes make random-action bursts" },
+    { "label": "How the final network was picked", "value": "27 late candidates played a development-seed tournament from official starts against the practice bots and 63 league networks; score = 0.65 x league points + 0.35 x practice points; best score frozen" },
+    { "label": "Workers", "value": "10 worker threads plus one coordinating thread; about 8 million matches in 86.4 minutes" }
+  ],
+  "network": "15-32-32-2",
+  "trainingMinutes": 86
+}

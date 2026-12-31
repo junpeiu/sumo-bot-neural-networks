@@ -1,0 +1,10 @@
+node_modules/
+dist/
+experiment/work/
+*.db
+
+# hidden files, apart from the ones the project needs
+.*
+!.gitignore
+!.github/
+!.prettierrc.json

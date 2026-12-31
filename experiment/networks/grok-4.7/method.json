@@ -1,0 +1,14 @@
+{
+  "summary": "A compact tanh network was first cloned from a hand-tuned sumo teacher by behavioral cloning and DAgger, then improved by mutation-based evolution against the four practice bots and a hall of fame of its own earlier networks. The frozen bot is the network with the best development-set win rate.",
+  "details": [
+    { "label": "Algorithm", "value": "Teacher imitation with Adam, then Gaussian-mutation evolution with elitism" },
+    { "label": "Candidates per generation", "value": "20" },
+    { "label": "Trained against", "value": "Dummy, Charger, Circler, Guardian, and earlier versions of this bot" },
+    { "label": "What it is rewarded for", "value": "Wins, with extra credit for fast wins, heavy penalties for losses, and almost no credit for draws" },
+    { "label": "Self-play", "value": "Hall of fame of up to 8 earlier champions; later generations weight those matches more heavily" },
+    { "label": "How the final network was picked", "value": "Highest development-seed win rate against the four practice bots, both sides" },
+    { "label": "Workers", "value": "8" }
+  ],
+  "network": "15-96-96-48-2",
+  "trainingMinutes": 90.4
+}

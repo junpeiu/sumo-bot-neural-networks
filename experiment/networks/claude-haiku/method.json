@@ -1,0 +1,14 @@
+{
+  "summary": "The bot is a 15-32-32-2 tanh network trained by evolution strategies. Each generation it perturbs the weights in mirrored pairs, plays every candidate against the four practice bots and against past versions of its own network, and moves the weights toward the perturbations that scored best. The checkpoint was chosen on held-out development seeds.",
+  "details": [
+    { "label": "Algorithm", "value": "Evolution strategies: mirrored Gaussian perturbations, centred-rank fitness shaping, Adam ascent (learning rate 0.03, sigma 0.05)" },
+    { "label": "Candidates per generation", "value": "64 mirrored perturbations (32 pairs) plus the unperturbed centre network, 65 in all. Each candidate plays 6 opponents on 4 training seeds from both seats." },
+    { "label": "Trained against", "value": "Charger, Circler, Guardian and Dummy from POLICIES, plus two networks sampled each generation from a hall of fame of this entrant's own past centre networks (one added every 20 generations, 95 by the end)." },
+    { "label": "What it is rewarded for", "value": "A win scores 1, a draw 0.5 and a loss 0. A shaping term of 0.3 x (1 + opponent's average distance from centre - own average distance from centre) / 2, measured over the ring radius, is added to rank candidates; it rewards pushing the opponent out while staying central and is never used for reported results." },
+    { "label": "Self-play", "value": "Hall of fame of the entrant's own past centre networks, as described above. There is no live self-play." },
+    { "label": "How the final network was picked", "value": "Every 20 generations the centre network was scored on 40 development-range seeds from both seats against the four POLICIES bots and the two latest hall-of-fame networks. The six best checkpoints were then played in a round-robin on the same seeds. The pick maximised 0.5 x development score + 0.5 x round-robin score, with the shaped score as tie-break. Selected generation 1600." },
+    { "label": "Workers", "value": "10 worker processes plus one coordinating process, all on this machine" }
+  ],
+  "network": "15-32-32-2",
+  "trainingMinutes": 75.02
+}

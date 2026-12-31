@@ -1,0 +1,46 @@
+/* touch screens: bigger tap areas (about 40px), the same look.
+   inline links get padding, which grows the tap area without moving the text */
+@media (pointer: coarse) {
+  .nav nav a {
+    padding-block: 11px;
+  }
+  .nav nav a::before {
+    bottom: 3px;
+  }
+  .brand {
+    padding-block: 5px;
+  }
+  .seg-btn {
+    padding-block: 10px;
+  }
+  .arena-row {
+    align-items: flex-start;
+  }
+  .check {
+    min-height: 40px;
+  }
+  .foot-link {
+    padding-top: 10px;
+  }
+  .foot-top {
+    padding-block: 12px;
+  }
+  .toc a {
+    padding-block: 9px;
+  }
+  .go-link {
+    min-height: 40px;
+  }
+  .who {
+    padding-block: 9px;
+    margin-block: -9px;
+  }
+  .back,
+  .panel > .link {
+    padding-block: 11px;
+  }
+  .cut-bar .link {
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+}

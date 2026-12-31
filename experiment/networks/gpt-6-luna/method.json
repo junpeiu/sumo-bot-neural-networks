@@ -1,0 +1,35 @@
+{
+  "summary": "The network started from random weights and was optimized with mirrored evolution-strategy perturbations against the four practice bots. Periodically, archived earlier candidates added self-play pressure, while fresh development seeds selected the champion.",
+  "details": [
+    {
+      "label": "Algorithm",
+      "value": "Antithetic evolution strategy; 48 Gaussian directions, paired positive and negative candidates, with paired score-difference updates."
+    },
+    {
+      "label": "Candidates per generation",
+      "value": "97 total: 96 mirrored perturbations plus the current mean."
+    },
+    {
+      "label": "Trained against",
+      "value": "Dummy, Charger, Circler, and Guardian on fresh seeds from the reserved training range, plus an archive of up to three earlier candidates."
+    },
+    {
+      "label": "What it is rewarded for",
+      "value": "Win/draw/loss points with bounded relative-ring-position and survival shaping; development selection uses 75% average policy score and 25% worst-policy score."
+    },
+    {
+      "label": "Self-play",
+      "value": "The best training candidate was archived every 20 generations, keeping up to three snapshots. Archive match scores contributed 15% of fitness."
+    },
+    {
+      "label": "How the final network was picked",
+      "value": "Every three generations, the mean and top three training candidates were compared with the current champion on a fresh batch of 32 development seeds; the last comparison selected generation 459."
+    },
+    {
+      "label": "Workers",
+      "value": "10"
+    }
+  ],
+  "network": "15-16-2",
+  "trainingMinutes": 84.0081
+}

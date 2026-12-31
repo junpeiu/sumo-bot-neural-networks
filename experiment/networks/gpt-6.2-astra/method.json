@@ -1,0 +1,35 @@
+{
+  "summary": "The population began with random networks, including some that learned steering from sensor examples. Evolution selected networks that earned points against practice bots, past champions and specialist challengers. The final tournament also tested candidates against a separately trained population.",
+  "details": [
+    {
+      "label": "Algorithm",
+      "value": "Adam steering warm-up, structured random openings and rank-based covariance matrix adaptation in a population league."
+    },
+    {
+      "label": "Candidates per generation",
+      "value": "32 in each main-league update and 24 in each independent or knockout-specialist update."
+    },
+    {
+      "label": "Trained against",
+      "value": "Dummy, Charger, Circler, Guardian and networks created during this run."
+    },
+    {
+      "label": "What it is rewarded for",
+      "value": "Wins and draws, with small training bonuses for ring position and decisive finishes. Knockout specialists receive less credit for draws."
+    },
+    {
+      "label": "Self-play",
+      "value": "Sixteen main lineages face current leaders, past champions and opponents that trouble them. Five independent lineages train in a separate population."
+    },
+    {
+      "label": "How the final network was picked",
+      "value": "Development matches screened the archive, then a broader opponent panel contributed 62% and a paired finalist round-robin contributed 38% of the selection score."
+    },
+    {
+      "label": "Workers",
+      "value": "10 match workers and one coordinator."
+    }
+  ],
+  "network": "15-31-41-5-8-2",
+  "trainingMinutes": 89.218
+}

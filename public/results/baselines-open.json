@@ -1,0 +1,374 @@
+{
+ "generated": "2026-12-25T10:30:07.473Z",
+ "seeds": [
+  4280000000,
+  4280000099
+ ],
+ "baselines": [
+  {
+   "id": "random",
+   "name": "Untrained network",
+   "note": "A 15-32-32-2 network with random starting weights and no training.",
+   "botFile": "bots/baseline-random-7c9bf3c5.json",
+   "vs": {
+    "junpei": [
+     1,
+     0,
+     199
+    ],
+    "claude-fable-5.2": [
+     2,
+     9,
+     189
+    ],
+    "claude-opus-5.5": [
+     5,
+     14,
+     181
+    ],
+    "claude-sonnet-5.5": [
+     0,
+     0,
+     200
+    ],
+    "claude-haiku": [
+     0,
+     169,
+     31
+    ],
+    "gpt-6-astra": [
+     87,
+     1,
+     112
+    ],
+    "gpt-6-luna": [
+     0,
+     30,
+     170
+    ],
+    "gpt-6.1-sol": [
+     1,
+     1,
+     198
+    ],
+    "gemini-4-carbon": [
+     0,
+     153,
+     47
+    ],
+    "gemini-4-neon": [
+     0,
+     1,
+     199
+    ],
+    "gpt-6.2-astra": [
+     2,
+     139,
+     59
+    ],
+    "grok-4.7": [
+     4,
+     18,
+     178
+    ],
+    "claude-opus-5.6": [
+     0,
+     0,
+     200
+    ]
+   }
+  },
+  {
+   "id": "dummy",
+   "name": "Dummy",
+   "note": "Stands still.",
+   "botFile": null,
+   "vs": {
+    "junpei": [
+     0,
+     0,
+     200
+    ],
+    "claude-fable-5.2": [
+     0,
+     0,
+     200
+    ],
+    "claude-opus-5.5": [
+     0,
+     0,
+     200
+    ],
+    "claude-sonnet-5.5": [
+     0,
+     0,
+     200
+    ],
+    "claude-haiku": [
+     0,
+     0,
+     200
+    ],
+    "gpt-6-astra": [
+     0,
+     0,
+     200
+    ],
+    "gpt-6-luna": [
+     0,
+     0,
+     200
+    ],
+    "gpt-6.1-sol": [
+     0,
+     0,
+     200
+    ],
+    "gemini-4-carbon": [
+     0,
+     0,
+     200
+    ],
+    "gemini-4-neon": [
+     0,
+     0,
+     200
+    ],
+    "gpt-6.2-astra": [
+     0,
+     0,
+     200
+    ],
+    "grok-4.7": [
+     0,
+     0,
+     200
+    ],
+    "claude-opus-5.6": [
+     0,
+     0,
+     200
+    ]
+   }
+  },
+  {
+   "id": "charger",
+   "name": "Charger",
+   "note": "Drives straight at you, always.",
+   "botFile": null,
+   "vs": {
+    "junpei": [
+     0,
+     0,
+     200
+    ],
+    "claude-fable-5.2": [
+     0,
+     0,
+     200
+    ],
+    "claude-opus-5.5": [
+     0,
+     200,
+     0
+    ],
+    "claude-sonnet-5.5": [
+     0,
+     0,
+     200
+    ],
+    "claude-haiku": [
+     0,
+     0,
+     200
+    ],
+    "gpt-6-astra": [
+     0,
+     0,
+     200
+    ],
+    "gpt-6-luna": [
+     0,
+     0,
+     200
+    ],
+    "gpt-6.1-sol": [
+     31,
+     1,
+     168
+    ],
+    "gemini-4-carbon": [
+     1,
+     1,
+     198
+    ],
+    "gemini-4-neon": [
+     0,
+     200,
+     0
+    ],
+    "gpt-6.2-astra": [
+     0,
+     0,
+     200
+    ],
+    "grok-4.7": [
+     0,
+     0,
+     200
+    ],
+    "claude-opus-5.6": [
+     0,
+     0,
+     200
+    ]
+   }
+  },
+  {
+   "id": "circler",
+   "name": "Circler",
+   "note": "Orbits the ring, then charges late.",
+   "botFile": null,
+   "vs": {
+    "junpei": [
+     0,
+     0,
+     200
+    ],
+    "claude-fable-5.2": [
+     0,
+     0,
+     200
+    ],
+    "claude-opus-5.5": [
+     0,
+     0,
+     200
+    ],
+    "claude-sonnet-5.5": [
+     3,
+     19,
+     178
+    ],
+    "claude-haiku": [
+     0,
+     200,
+     0
+    ],
+    "gpt-6-astra": [
+     19,
+     170,
+     11
+    ],
+    "gpt-6-luna": [
+     49,
+     151,
+     0
+    ],
+    "gpt-6.1-sol": [
+     10,
+     39,
+     151
+    ],
+    "gemini-4-carbon": [
+     0,
+     200,
+     0
+    ],
+    "gemini-4-neon": [
+     0,
+     200,
+     0
+    ],
+    "gpt-6.2-astra": [
+     4,
+     140,
+     56
+    ],
+    "grok-4.7": [
+     0,
+     0,
+     200
+    ],
+    "claude-opus-5.6": [
+     0,
+     0,
+     200
+    ]
+   }
+  },
+  {
+   "id": "guardian",
+   "name": "Guardian",
+   "note": "Charges, but retreats from the edge.",
+   "botFile": null,
+   "vs": {
+    "junpei": [
+     0,
+     1,
+     199
+    ],
+    "claude-fable-5.2": [
+     0,
+     0,
+     200
+    ],
+    "claude-opus-5.5": [
+     0,
+     165,
+     35
+    ],
+    "claude-sonnet-5.5": [
+     0,
+     25,
+     175
+    ],
+    "claude-haiku": [
+     0,
+     200,
+     0
+    ],
+    "gpt-6-astra": [
+     0,
+     190,
+     10
+    ],
+    "gpt-6-luna": [
+     0,
+     200,
+     0
+    ],
+    "gpt-6.1-sol": [
+     0,
+     64,
+     136
+    ],
+    "gemini-4-carbon": [
+     0,
+     200,
+     0
+    ],
+    "gemini-4-neon": [
+     0,
+     200,
+     0
+    ],
+    "gpt-6.2-astra": [
+     0,
+     140,
+     60
+    ],
+    "grok-4.7": [
+     0,
+     0,
+     200
+    ],
+    "claude-opus-5.6": [
+     0,
+     1,
+     199
+    ]
+   }
+  }
+ ]
+}

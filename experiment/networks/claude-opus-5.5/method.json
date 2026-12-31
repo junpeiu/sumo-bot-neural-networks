@@ -1,0 +1,14 @@
+{
+  "summary": "The bot learned by evolution strategies: each generation, 128 slightly perturbed copies of the network played 32 games each, and the weights moved toward the copies that scored best. It played the four practice bots plus a growing hall of fame of its own past versions, and a quarter of the games started from random positions. Three independent lineages started from different random weights; the two weakest were dropped at 20 and 40 minutes, and the final network was the checkpoint that scored best on held-out development seeds.",
+  "details": [
+    { "label": "Algorithm", "value": "OpenAI-style evolution strategies (antithetic sampling, centred ranks, Adam) on a mirror-symmetric 15-32-32-2 tanh network (817 free parameters, exported as a plain dense net)" },
+    { "label": "Candidates per generation", "value": "128 (64 antithetic pairs), 32 games each, the same games for every candidate" },
+    { "label": "Trained against", "value": "Dummy, Charger, Circler and Guardian (45% of fitness) plus its own hall of fame of past snapshots shared across 3 lineages (55%); 25% of training games start from random positions" },
+    { "label": "What it is rewarded for", "value": "Tournament score: win 1, draw 0.5, loss 0, plus small tie-breaks (+0.1 for a quick win, +0.1 for surviving longer in a loss, ±0.1 in a draw for keeping the opponent nearer the edge)" },
+    { "label": "Self-play", "value": "Yes: the current network, recent snapshots and older snapshots from all three lineages, every generation, both sides" },
+    { "label": "How the final network was picked", "value": "Dev-seed tournament inside the 90 minutes: 22 checkpoints, each scored 0.4 × practice-bot score (400 games) + 0.6 × round-robin score against the other checkpoints and 12 spread snapshots; the winner was lineage 1, generation 1200" },
+    { "label": "Workers", "value": "10 worker threads on an Apple M4 (10 cores)" }
+  ],
+  "network": "15-32-32-2",
+  "trainingMinutes": 85
+}

@@ -1,0 +1,1015 @@
+/* driving, the decision map and the match dots. loaded with the pages that use them */
+
+/* drive: the opponents in a row, and under them the game in a window. a match fills the whole window */
+.page.drive {
+  padding-top: 92px;
+}
+/* title, row and ring share the first screen */
+.drive-top {
+  display: flex;
+  flex-direction: column;
+  min-height: max(calc(100svh - 92px - var(--s5)), 560px);
+}
+.drive-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2) var(--s6);
+}
+.drive .starters {
+  margin-top: var(--s4); /* the chosen robot's antenna needs the room */
+}
+.drive h1 {
+  font-size: clamp(2.25rem, 3.4vw, 3rem);
+}
+.drive .js-lede {
+  flex: 1 1 420px;
+  margin: 0;
+  max-width: 78ch;
+  font-size: var(--fs-body);
+  text-wrap: pretty;
+}
+/* keeps its place on the page while the ring fills the window */
+.drive-frame {
+  position: relative;
+  flex: 1 0 380px;
+  max-height: 860px;
+  margin-top: var(--s3);
+}
+.drive .viewer {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.drive-stage {
+  container: ring / size;
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  max-height: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.drive.filled .drive-stage,
+.drive-stage:active {
+  cursor: default;
+}
+/* the start of a match, between the two robots */
+.drive-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s3);
+  pointer-events: none;
+}
+.drive-play .btn {
+  pointer-events: auto;
+  gap: 10px;
+  padding: 15px 28px;
+  font-size: var(--fs-heading);
+  box-shadow: 0 10px 40px rgba(11, 13, 16, 0.55);
+}
+.drive-play .btn:not(.primary) {
+  padding-block: 10px;
+  font-size: var(--fs-small);
+}
+.drive-play svg {
+  fill: currentColor;
+}
+.drive-stage:hover .drive-play .primary {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.drive-play .turn-key {
+  padding: 5px 6px 5px 14px;
+  border-radius: 12px;
+  background: rgba(11, 13, 16, 0.62);
+}
+
+/* mid-match the robots are often in the middle, so the button moves above them */
+.drive.midway:not(.filled) .drive-play {
+  padding-bottom: 36cqh;
+}
+
+/* the rivals in a row, first place to last. the chosen one steps forward */
+.starters {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr)); /* --n: how many there are */
+  align-items: end;
+}
+.rung {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 0 2px 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rung img {
+  width: min(84px, 100%);
+  margin-top: -6px;
+  height: auto;
+  opacity: 0.62;
+  transform-origin: 50% 90%;
+  transition:
+    transform 0.45s var(--ease),
+    opacity 0.25s var(--ease);
+}
+/* light on the floor in the robot's colour */
+.rung::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 44px;
+  width: 128%;
+  aspect-ratio: 2.4;
+  transform: translateX(-50%) scale(0.6);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--bot) 62%, transparent),
+    transparent
+  );
+  opacity: 0;
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.45s var(--ease);
+}
+.rung-name {
+  min-height: 4.1em; /* the number and two lines */
+  font-size: var(--fs-micro);
+  line-height: 1.3;
+  font-weight: var(--w-ui);
+  text-align: center;
+  text-wrap: balance;
+  color: rgba(242, 240, 234, 0.72);
+  transition: color 0.2s var(--ease);
+}
+.rung-name b {
+  display: block;
+  font: 500 var(--fs-micro) / 1.5 var(--mono);
+  color: var(--muted);
+}
+.rung::after {
+  content: '';
+  position: absolute;
+  inset: auto 14% 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--bot);
+  transform: scaleX(0);
+  transition: transform 0.4s var(--ease);
+}
+.rung:hover img {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+.rung:is(:hover, .on) .rung-name {
+  color: var(--text);
+}
+.rung.on img {
+  opacity: 1;
+  transform: scale(1.24);
+}
+.rung.on::before {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+.rung.on::after {
+  transform: none;
+}
+.rung:focus-visible {
+  outline-offset: 2px;
+  border-radius: var(--r-cell);
+}
+.rung.beaten .rung-name b::after {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 5px;
+  margin: 0 0 3px 6px;
+  border: solid var(--accent);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+
+/* the bar under the ring. some of it only makes sense during a match */
+.drive:not(.filled) :is(.js-go, .net-check, .drive-back) {
+  display: none;
+}
+.drive.filled:not(.failed) .drive-play {
+  display: none;
+}
+.drive .controls {
+  background: var(--surface);
+}
+.drive-back {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: rgba(11, 13, 16, 0.6);
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+.drive-back:hover {
+  border-color: var(--line-strong);
+  background: rgba(25, 32, 42, 0.86);
+}
+.drive-back svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s var(--ease);
+}
+.drive-back:hover svg {
+  transform: translateX(-3px);
+}
+.drive-back kbd {
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  font: var(--fs-micro) / 1.3 var(--mono);
+  color: var(--muted);
+}
+.drive .stage-loading {
+  color: var(--text);
+  transition:
+    opacity 0.6s var(--ease),
+    visibility 0.6s;
+}
+/* the empty ring from the same place, until the live one is there. the lens keeps the height of the
+   view on wide frames, its width on narrow ones and its height again on very narrow ones, which is
+   what cover does with these two shapes */
+.drive.still .stage-loading:not(.error) {
+  background: url('/turn/ring-wide.webp') center / cover var(--bg);
+}
+@container ring (max-aspect-ratio: 13/10) {
+  .drive.still .stage-loading:not(.error) {
+    background: url('/turn/ring-tall.webp') center / cover var(--bg);
+  }
+}
+.drive .stage-loading.done {
+  opacity: 0;
+  visibility: hidden;
+}
+.drive.still:not(.filled) .stage-loading:not(.error) > span,
+.drive.still:not(.filled) .stage-loading::after {
+  display: none;
+}
+/* the button is in the middle, so the words go above it */
+.drive:is(:not(.filled), .failed) .stage-loading {
+  padding-bottom: 210px;
+}
+/* the opponent's network, over the ring */
+.drive .brains.over {
+  position: absolute;
+  top: 96px;
+  right: var(--s5);
+  width: 400px;
+  margin: 0;
+}
+.brains.over .brain {
+  background: rgba(11, 13, 16, 0.74);
+  backdrop-filter: blur(12px);
+}
+.brains.over .brain > :not(h3, canvas) {
+  display: none;
+}
+.drive-stage :is(.ring, .vs) {
+  color: rgba(242, 240, 234, 0.85);
+}
+.drive-stage .hud-sides {
+  gap: var(--s2) var(--s3);
+}
+/* only a running match takes the finger over; before and after, the page scrolls as usual */
+.drive-stage.live {
+  touch-action: none;
+}
+.drive-stage.live:focus-visible {
+  outline: none;
+}
+.drive-stage .count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font: 600 clamp(5rem, 16vw, 11rem) / 1 var(--display);
+  letter-spacing: -0.05em;
+  text-shadow: 0 6px 50px rgba(0, 0, 0, 0.65);
+}
+.drive-stage .count b {
+  font: inherit;
+  animation: count 0.8s var(--ease) both;
+}
+/* phones: how to steer, under the numbers */
+.count-tip {
+  position: absolute;
+  inset: auto var(--s5) 14%;
+  margin: 0 auto;
+  max-width: 22em;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  text-shadow: 0 1px 14px rgba(11, 13, 16, 0.9);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.count:not([hidden]) + .count-tip {
+  opacity: 1;
+}
+@keyframes count {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+  35% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.stick {
+  position: absolute;
+  width: 128px;
+  height: 128px;
+  margin: -64px 0 0 -64px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(242, 240, 234, 0.4);
+  background: rgba(11, 13, 16, 0.32);
+  pointer-events: none;
+}
+.stick i {
+  position: absolute;
+  inset: 36px;
+  border-radius: 50%;
+  background: rgba(242, 240, 234, 0.9);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.drive-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(464px, calc(100% - 2 * var(--s4)));
+  transform: translate(-50%, -50%);
+  padding: var(--s5) var(--s6) var(--s6);
+  border-radius: var(--r-panel);
+  border: 1px solid var(--line);
+  background: rgba(11, 13, 16, 0.8);
+  backdrop-filter: blur(18px) saturate(130%);
+  box-shadow: var(--shadow-soft);
+  animation: card 0.4s var(--ease) both;
+}
+/* without 3D there is one fixed camera */
+.viewer:has(.stage.fixed) .js-cam {
+  display: none;
+}
+@keyframes card {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 10px));
+  }
+}
+.page .drive-card h2 {
+  margin: 0;
+}
+.drive-card p {
+  margin-top: var(--s2);
+  color: var(--muted);
+}
+.drive-card .cta {
+  margin-top: var(--s5);
+}
+.share-url {
+  flex: 1 1 100%;
+  min-width: 0;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+}
+.keys {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+.drive .keys[hidden] {
+  display: none;
+}
+.drive .keys kbd {
+  min-width: 24px;
+  padding: 3px 6px;
+  text-align: center;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  font: var(--fs-micro) / 1.3 var(--mono);
+  color: var(--text);
+}
+.drive .keys kbd:last-of-type {
+  margin-right: var(--s1);
+}
+@media (pointer: coarse) {
+  .drive .keys {
+    display: none;
+  }
+}
+/* one width for all its labels */
+.drive .js-go {
+  min-width: 116px;
+}
+/* the card has its own start button. the other controls stay where they are */
+.viewer:has(.drive-card:not([hidden])) .js-go {
+  visibility: hidden;
+}
+/* phones held sideways */
+@media (max-height: 480px) and (orientation: landscape) {
+  .drive-card {
+    padding: var(--s4) var(--s5);
+  }
+  .drive-card .cta {
+    margin-top: var(--s3);
+  }
+}
+
+/* the ring over the whole window */
+.window-filled {
+  overflow: hidden;
+}
+.window-filled body:not(.is-home)::before {
+  content: none;
+}
+.window-filled :is(.nav, .foot, .skip),
+.drive.filled :is(.drive-head, .starters, .you, .drive-more) {
+  visibility: hidden;
+}
+/* the page stays until the ring has opened over it */
+.drive.filled :is(.drive-head, .starters, .you, .drive-more) {
+  transition: visibility 0s 0.46s;
+}
+.window-filled .nav {
+  opacity: 0;
+  transition:
+    opacity 0.25s var(--ease),
+    visibility 0s 0.25s;
+}
+.drive.filled .viewer {
+  position: fixed;
+  z-index: 1;
+  border: 0;
+  border-radius: 0;
+}
+.drive.filled .drive-stage:focus-visible {
+  outline: none;
+}
+.drive.filled .hud {
+  inset: 20px 20px auto 124px;
+}
+@media (pointer: coarse) {
+  .drive.filled .hud {
+    inset: 12px 12px auto 66px;
+  }
+  .drive-back {
+    top: 12px;
+    left: 12px;
+  }
+}
+@media (max-width: 1100px) {
+  .net-check,
+  .net-note,
+  .drive .brains.over {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .drive.filled .controls {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding-bottom: max(var(--s3), env(safe-area-inset-bottom));
+  }
+  .drive.filled .controls .seg {
+    display: none;
+  }
+}
+/* too narrow for all the robots side by side: the row slides */
+@media (max-width: 1080px) {
+  .drive .starters {
+    margin-top: var(--s2);
+  }
+  .starters {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    --edge: clamp(var(--s4), 4vw, var(--s7));
+    margin-inline: calc(-1 * var(--edge));
+    padding: 26px var(--edge) 0;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 var(--edge) calc(100% - var(--edge)),
+      transparent
+    );
+  }
+  .starters::-webkit-scrollbar {
+    display: none;
+  }
+  .rung {
+    flex: 0 0 92px;
+  }
+}
+@media (max-width: 720px) {
+  .page.drive {
+    padding-top: 84px;
+  }
+  .drive-top {
+    min-height: max(calc(100svh - 84px - var(--s4)), 520px);
+  }
+  .drive .js-lede {
+    flex-basis: 100%;
+    font-size: var(--fs-small);
+  }
+  .drive:not(.filled) .js-cam {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  /* one line of names and a small clock, so the opponent stays in sight */
+  .drive:not(.filled) .ring {
+    display: none;
+  }
+  .drive:not(.filled) .hud-sides {
+    flex-wrap: nowrap;
+  }
+  .drive:not(.filled) .clock {
+    font-size: var(--fs-body);
+  }
+  /* during a match the two names stand under each other, and the clock shows the time only */
+  .drive.filled .hud-sides {
+    display: grid;
+    gap: 2px;
+  }
+  .drive.filled .hud .chip {
+    white-space: nowrap;
+  }
+  .drive.filled :is(.vs, .ring) {
+    display: none;
+  }
+  .starters {
+    padding-top: 16px;
+  }
+  .rung {
+    flex-basis: 82px;
+  }
+  .rung img {
+    width: 72px;
+  }
+  .rung.on img {
+    transform: scale(1.16);
+  }
+}
+
+/* phones held sideways: most of the window is for the ring */
+@media (max-height: 480px) and (orientation: landscape) {
+  .drive:not(.midway) .js-lede {
+    display: none;
+  }
+  /* the start is at the top of the ring, which is all of it that shows on the first screen */
+  .drive:not(.filled) .drive-play {
+    justify-content: flex-start;
+    padding: 14px 0 0;
+  }
+  .drive:not(.filled) .stage-loading {
+    padding-bottom: 0;
+  }
+  /* beside the robot, which is in the middle */
+  .count-tip {
+    inset: auto var(--s5) var(--s4) auto;
+    max-width: 15em;
+    text-align: right;
+  }
+  /* the card reaches up to the names */
+  .viewer:has(.drive-card:not([hidden])) .hud-sides {
+    visibility: hidden;
+  }
+  .starters {
+    padding-top: 0;
+  }
+  .rung {
+    flex-basis: 78px;
+  }
+  .rung img {
+    width: 58px;
+  }
+}
+
+/* drive: the visitor's own row of the table */
+.you:empty {
+  display: none;
+}
+.you b {
+  color: var(--text);
+  font-weight: var(--w-head);
+}
+.you-axis {
+  position: relative;
+  height: 74px;
+  margin-top: var(--s5);
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: 30px;
+}
+.you-axis i {
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  height: 26px;
+  margin-left: -1.5px;
+  border-radius: 2px 2px 0 0;
+}
+.you-range {
+  position: absolute;
+  top: 14px;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.you-axis b {
+  position: absolute;
+  top: 7px;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+}
+.you-axis b::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+.you-axis small {
+  position: absolute;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  color: var(--muted);
+}
+.you-axis small:first-of-type {
+  transform: none;
+}
+.you-axis small:last-of-type {
+  transform: translateX(-100%);
+}
+.drive-more {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 0 clamp(var(--s5), 4vw, var(--s8));
+}
+.drive-more > * {
+  min-width: 0;
+}
+.drive .brains {
+  grid-template-columns: 1fr;
+  margin-top: var(--s5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  overflow: hidden;
+}
+.tips {
+  display: grid;
+  gap: var(--s4);
+  margin: var(--s4) 0 var(--s5);
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  max-width: 60ch;
+}
+.tips li + li {
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 900px) {
+  .drive-more {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* decision map */
+.dmap {
+  display: grid;
+  grid-template-columns: minmax(0, 620px) minmax(240px, 1fr);
+  gap: clamp(var(--s5), 5vw, var(--s8));
+  align-items: center;
+  margin-top: var(--s5);
+}
+.dmap-box {
+  aspect-ratio: 1;
+  min-width: 0;
+}
+.dmap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  cursor: grab;
+  outline: none;
+}
+.dmap canvas.held {
+  cursor: grabbing;
+}
+.dmap-side {
+  display: grid;
+  gap: var(--s5);
+}
+.dmap-side label {
+  display: grid;
+  gap: var(--s2);
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.dmap-side label span {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.dmap-side output {
+  font-family: var(--mono);
+  color: var(--text);
+}
+.dmap input[type='range'] {
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+.dmap input[type='range']::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line-strong);
+}
+.dmap input[type='range']::-moz-range-track {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line-strong);
+}
+.dmap input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8.5px;
+  border-radius: 50%;
+  background: var(--text);
+}
+.dmap input[type='range']::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--text);
+}
+.dmap-key {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2) var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+}
+.dmap-key li {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.dmap-key i {
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--tone));
+}
+.dmap-key i::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.k-go,
+.k-push {
+  --tone: var(--text);
+}
+.dmap-key .k-push::after {
+  top: -4px;
+  width: 11px;
+  height: 11px;
+  background: var(--bg);
+  border: 2px solid #ff9d5c;
+}
+.k-back {
+  --tone: var(--cool);
+}
+.k-out {
+  --tone: #ff5468;
+}
+@media (max-width: 900px) {
+  .dmap {
+    grid-template-columns: 1fr;
+  }
+  .dmap-box {
+    width: min(100%, 620px);
+    margin-inline: auto;
+  }
+}
+
+/* every match as a dot */
+.dots {
+  margin-top: var(--s6);
+}
+.dots-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s5);
+}
+.dots-bar .seg-btn {
+  font-family: var(--sans);
+  font-weight: var(--w-ui);
+  padding-inline: var(--s4);
+}
+.dots-say {
+  flex-basis: 100%;
+  max-width: 112ch;
+  min-height: 3.2em;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+/* colours, and a way to pick one out */
+.dots-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin: var(--s4) 0 0 -10px;
+}
+.dots-key[hidden] {
+  display: none;
+}
+.dots-key button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-micro);
+  cursor: pointer;
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+.dots-key i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--bot);
+}
+.dots-key button:hover {
+  color: var(--text);
+}
+.dots-key [aria-pressed='true'] {
+  color: var(--text);
+  border-color: var(--line-strong);
+  background: rgba(242, 240, 234, 0.07);
+}
+.dots-box {
+  position: relative;
+  margin-top: var(--s5);
+}
+.dots canvas {
+  display: block;
+  width: 100%;
+}
+.dots-tip {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, calc(-100% - 12px));
+  display: grid;
+  padding: var(--s2) var(--s3);
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.8);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dots-tip b {
+  font-weight: var(--w-head);
+}
+.dots-tip span {
+  color: var(--muted);
+}
+.dots-tip.below {
+  transform: translate(-50%, 18px);
+}
+@media (max-width: 560px) {
+  .dots-bar .seg {
+    width: 100%;
+  }
+  .dots-bar .seg-btn {
+    flex: 1;
+  }
+  .dots-say {
+    min-height: 8em;
+  }
+  .dots-key {
+    margin-inline: -8px;
+  }
+  .dots-key button {
+    padding: 7px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drive-stage .count b,
+  .drive-card {
+    animation: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .drive-card {
+    background: var(--bg);
+    backdrop-filter: none;
+  }
+}
+
+/* the test panel for key strengths, only at #/drive?tune=1 */
+.tune {
+  position: fixed;
+  z-index: 60;
+  top: 90px;
+  right: var(--s3);
+  width: 210px;
+  padding: var(--s2) var(--s3);
+  background: rgb(14 18 24 / 0.88);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+}
+.tune label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-top: var(--s2);
+}
+.tune input {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.tune button {
+  margin: var(--s2) 0;
+}

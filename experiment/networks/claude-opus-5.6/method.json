@@ -1,0 +1,14 @@
+{
+  "summary": "The bot learned from random weights by playing about 1.2 billion decisions of sumo in a fast copy of the arena, using reinforcement learning. Three networks trained together: a main bot, a rival, and an exploiter whose only job was to beat the main bot. At the end, 14 versions of the main bot and the rival played a round-robin on development seeds, and a version of the rival was picked.",
+  "details": [
+    { "label": "Algorithm", "value": "PPO (policy-gradient reinforcement learning) with a separate value network used only in training, and a left-right mirror-symmetric policy network" },
+    { "label": "Candidates per generation", "value": "Not evolutionary: 3 networks learn in parallel, with about 200,000 decisions per update and about 6,200 updates" },
+    { "label": "Trained against", "value": "Itself, the other two learners, a pool of up to 48 past versions, and the four practice bots (mostly early on)" },
+    { "label": "What it is rewarded for", "value": "Winning (+1) and not losing (-1), with a cost for stalling and draws that fades from 0.9 to 0.3. A small bonus for closing in, facing and pushing the opponent outward fades out in the first 8% of training" },
+    { "label": "Self-play", "value": "Yes: a three-learner league. Past opponents that a learner scores badly against are played more often" },
+    { "label": "How the final network was picked", "value": "Inside the run, 14 candidates played 36 opponents on development seeds. Score = average result + half the average of the five worst results. The winner was an averaged copy of the rival from 98.5% of the way through training" },
+    { "label": "Workers", "value": "10" }
+  ],
+  "network": "15-192-128-2",
+  "trainingMinutes": 87
+}

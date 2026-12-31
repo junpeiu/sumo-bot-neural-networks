@@ -1,0 +1,56 @@
+{
+ "facing": {
+  "engine": "55f55145c96a5027",
+  "bots": {
+   "junpei": "ed6d323c2efb6eec68de27b31f1f815b5260bf64d4e89b71721dab0fd2a74cf3",
+   "claude-fable-5.2": "49dc8d2a01f208d1869cc2df50469f50ec5927d3bb0c6fc3446ac09fd9e64cb2",
+   "claude-opus-5.5": "0d972c5acb8ea60aae5a6dc28438792d424887e9320f1d1fc62d25e6d6177c3b",
+   "claude-sonnet-5.5": "d0da060b2d9c80bc7fb6bf2d1819b31e97f86a8600686bf26dfaf35c7fe35a08",
+   "claude-haiku": "a6e75e4b30643c8286de13cb1a6a8e63e026b996d422c4dc589f4de31772b140",
+   "gpt-6-astra": "713a51ecde9642b8b9dcc0a6ea96c6a3e141b8f1a67fc68f486a5b3642755dc2",
+   "gpt-6-luna": "8c82f12deb93e6e61d1fcba5800f07ffc9e8c86ac855255da0a8239ecfb180e1",
+   "gpt-6.1-sol": "eda3ea4266fb00d4227112fc6ca981a61f0dcae62eac05b5a59929df8744d4e8",
+   "gemini-4-carbon": "92d5915d708600063f1a3a081afe4d3f1c8118d15a0c3caf1b194d2a526b8e63",
+   "gemini-4-neon": "e8d1a059a996e0a7ce48ddfc2bb315a000604658126d99b5b8a862c448741902",
+   "gpt-6.2-astra": "753fb763a9303af1782b13a40a2a6233cbfaf2c42f14322e5218be5bbeded691",
+   "grok-4.7": "7ec9b93ae7e7a8e3bd25f2abbe6b52914fab999defcbc7081ac6cca8e8c01c02",
+   "claude-opus-5.6": "dd0a40c9e49f409d379d0fe3f2b5bc37b0db318cd6d17bc21d61db97e46349a8"
+  }
+ },
+ "baselines": {
+  "engine": "55f55145c96a5027",
+  "bots": {
+   "junpei": "ed6d323c2efb6eec68de27b31f1f815b5260bf64d4e89b71721dab0fd2a74cf3",
+   "claude-fable-5.2": "49dc8d2a01f208d1869cc2df50469f50ec5927d3bb0c6fc3446ac09fd9e64cb2",
+   "claude-opus-5.5": "0d972c5acb8ea60aae5a6dc28438792d424887e9320f1d1fc62d25e6d6177c3b",
+   "claude-sonnet-5.5": "d0da060b2d9c80bc7fb6bf2d1819b31e97f86a8600686bf26dfaf35c7fe35a08",
+   "claude-haiku": "a6e75e4b30643c8286de13cb1a6a8e63e026b996d422c4dc589f4de31772b140",
+   "gpt-6-astra": "713a51ecde9642b8b9dcc0a6ea96c6a3e141b8f1a67fc68f486a5b3642755dc2",
+   "gpt-6-luna": "8c82f12deb93e6e61d1fcba5800f07ffc9e8c86ac855255da0a8239ecfb180e1",
+   "gpt-6.1-sol": "eda3ea4266fb00d4227112fc6ca981a61f0dcae62eac05b5a59929df8744d4e8",
+   "gemini-4-carbon": "92d5915d708600063f1a3a081afe4d3f1c8118d15a0c3caf1b194d2a526b8e63",
+   "gemini-4-neon": "e8d1a059a996e0a7ce48ddfc2bb315a000604658126d99b5b8a862c448741902",
+   "gpt-6.2-astra": "753fb763a9303af1782b13a40a2a6233cbfaf2c42f14322e5218be5bbeded691",
+   "grok-4.7": "7ec9b93ae7e7a8e3bd25f2abbe6b52914fab999defcbc7081ac6cca8e8c01c02",
+   "claude-opus-5.6": "dd0a40c9e49f409d379d0fe3f2b5bc37b0db318cd6d17bc21d61db97e46349a8"
+  }
+ },
+ "tournament open": {
+  "engine": "55f55145c96a5027",
+  "bots": {
+   "junpei": "ed6d323c2efb6eec68de27b31f1f815b5260bf64d4e89b71721dab0fd2a74cf3",
+   "claude-fable-5.2": "49dc8d2a01f208d1869cc2df50469f50ec5927d3bb0c6fc3446ac09fd9e64cb2",
+   "claude-opus-5.5": "0d972c5acb8ea60aae5a6dc28438792d424887e9320f1d1fc62d25e6d6177c3b",
+   "claude-sonnet-5.5": "d0da060b2d9c80bc7fb6bf2d1819b31e97f86a8600686bf26dfaf35c7fe35a08",
+   "claude-haiku": "a6e75e4b30643c8286de13cb1a6a8e63e026b996d422c4dc589f4de31772b140",
+   "gpt-6-astra": "713a51ecde9642b8b9dcc0a6ea96c6a3e141b8f1a67fc68f486a5b3642755dc2",
+   "gpt-6-luna": "8c82f12deb93e6e61d1fcba5800f07ffc9e8c86ac855255da0a8239ecfb180e1",
+   "gpt-6.1-sol": "eda3ea4266fb00d4227112fc6ca981a61f0dcae62eac05b5a59929df8744d4e8",
+   "gemini-4-carbon": "92d5915d708600063f1a3a081afe4d3f1c8118d15a0c3caf1b194d2a526b8e63",
+   "gemini-4-neon": "e8d1a059a996e0a7ce48ddfc2bb315a000604658126d99b5b8a862c448741902",
+   "gpt-6.2-astra": "753fb763a9303af1782b13a40a2a6233cbfaf2c42f14322e5218be5bbeded691",
+   "grok-4.7": "7ec9b93ae7e7a8e3bd25f2abbe6b52914fab999defcbc7081ac6cca8e8c01c02",
+   "claude-opus-5.6": "dd0a40c9e49f409d379d0fe3f2b5bc37b0db318cd6d17bc21d61db97e46349a8"
+  }
+ }
+}

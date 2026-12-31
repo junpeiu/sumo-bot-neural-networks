@@ -1,0 +1,495 @@
+/* everyone's record against one robot, as a pen drawing: two robots shoving over a bar of all the
+   matches (drawn in ui/shove-ink.ts) */
+.shove {
+  --w: 116px; /* one robot */
+  --side: 94px; /* beside the bar, for a robot pushed off its end */
+  --over: 0px; /* how far the ground runs past this box */
+  --ink: rgba(242, 240, 234, 0.9);
+  --ink-fine: rgba(242, 240, 234, 0.52);
+  --paper: var(--gap, var(--bg));
+}
+.shove-ring {
+  position: relative;
+  margin-inline: var(--side);
+  padding-top: calc(var(--w) * 0.68);
+}
+.shove svg {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.shove .fine {
+  stroke: var(--ink-fine);
+}
+.shove .paper {
+  fill: var(--paper);
+}
+.shove :is(.dark, .steel, .wash):not([pathLength]) {
+  stroke: none;
+}
+.shove .dark {
+  fill: #0a0b0e;
+}
+.shove .steel {
+  fill: rgba(242, 240, 234, 0.17);
+}
+.shove .dot {
+  fill: var(--ink);
+}
+.shove-you {
+  --mine: var(--accent);
+}
+.shove-them {
+  --mine: var(--bot);
+}
+.shove .wash {
+  fill: var(--mine);
+  opacity: 0.3;
+}
+.shove .tint {
+  fill: var(--mine);
+}
+.shove .tint-soft {
+  fill: var(--mine);
+}
+.shove :is(.tinted, .shade) {
+  stroke: var(--mine);
+}
+/* the robots */
+.shove-you,
+.shove-them {
+  position: absolute;
+  bottom: calc(var(--bar) - 1px);
+  left: var(--at, 50%);
+  width: var(--w);
+  transition: left 0.9s var(--ease);
+}
+.shove-you {
+  margin-left: calc(var(--w) * -1);
+}
+.shove-bot {
+  width: 100%;
+  height: auto;
+}
+.shove-bot g {
+  transform-box: view-box;
+}
+/* one of the three drawings at a time */
+.shove .take:not(.t0) {
+  visibility: hidden;
+}
+.shove.alive .take {
+  animation: take 0.33s steps(1) infinite;
+}
+.shove.alive .t1 {
+  animation-delay: -0.22s;
+}
+.shove.alive .t2 {
+  animation-delay: -0.11s;
+}
+@keyframes take {
+  0% {
+    visibility: visible;
+  }
+  33.4%,
+  100% {
+    visibility: hidden;
+  }
+}
+/* inked in stroke by stroke, the first time it is seen */
+.shove.blank .shove-ring > *,
+.shove.blank .shove-bot :is(path, g) {
+  opacity: 0;
+}
+.shove.inking .t0 [pathLength] {
+  stroke-dasharray: 1 1.5;
+  animation: ink-line 0.28s ease-out both;
+  animation-delay: calc(var(--n) / var(--strokes) * 760ms + 120ms);
+}
+.shove.inking .t0 path:not([pathLength]) {
+  animation: ink-fill 0.3s ease-out both;
+  animation-delay: calc(var(--n) / var(--strokes) * 760ms + 160ms);
+}
+.shove.inking :is(.shove-ground, .shove-sea, .shove-bar) {
+  animation: ink-across 0.8s var(--ease) both;
+}
+.shove.inking :is(.shove-end, .shove-sun) {
+  animation: ink-fill 0.5s ease-out 0.35s both;
+}
+@keyframes ink-line {
+  from {
+    stroke-dashoffset: 1.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ink-fill {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ink-across {
+  from {
+    clip-path: inset(-20px 100% -20px -2px);
+  }
+  to {
+    clip-path: inset(-20px -2px -20px -2px);
+  }
+}
+/* light over the winner, smoke over the loser, lines behind a charge */
+.shove :is(.rays, .smoke, .speed) path {
+  stroke-dasharray: 1 1.5;
+  stroke-dashoffset: 1.2;
+  opacity: 0;
+}
+.shove .rays {
+  stroke: var(--mine);
+}
+.shove.won .shove-you .rays path,
+.shove.lost .shove-them .rays path,
+.shove.won .shove-them .smoke path,
+.shove.lost .shove-you .smoke path {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s ease-out;
+}
+.shove .smoke path {
+  transition-duration: 0.9s !important;
+}
+.shove.alive .speed path {
+  animation: speed 0.34s linear 0.36s both;
+}
+@keyframes speed {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 1.2;
+  }
+  50% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: -1.2;
+  }
+}
+/* where they met */
+.shove-spot {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(var(--bar) + 1px);
+  width: calc(var(--w) * 1.5);
+  margin-left: calc(var(--w) * -0.75);
+  pointer-events: none;
+}
+.shove-hit {
+  width: 100%;
+  height: auto;
+  margin-bottom: calc(var(--w) * -0.02);
+}
+.shove-hit g {
+  transform-box: view-box;
+}
+.shove-hit :is(.burst, .puffs) path {
+  stroke-dasharray: 1 1.5;
+  stroke-dashoffset: 1.2;
+}
+.shove-hit .hot {
+  stroke: var(--accent);
+}
+.shove-hit .mine {
+  fill: var(--accent);
+  stroke: none;
+}
+.shove-hit .theirs {
+  fill: var(--bot);
+  stroke: none;
+}
+/* the place */
+.shove-sea,
+.shove-sun,
+.shove-ground,
+.shove-end {
+  position: absolute;
+}
+.shove-sea,
+.shove-ground {
+  left: calc((var(--side) + var(--over)) * -1);
+  width: calc(100% + 2 * (var(--side) + var(--over)));
+}
+.shove-sea path,
+.shove-ground path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1px;
+}
+.shove .shove-sea {
+  bottom: calc(var(--bar) + var(--w) * 0.06);
+  height: calc(var(--w) * 0.2);
+  stroke: rgba(242, 240, 234, 0.26);
+}
+.shove-sun {
+  right: calc(var(--w) * 0.1);
+  bottom: calc(var(--bar) + var(--w) * 0.206);
+  width: calc(var(--w) * 0.44);
+  opacity: 0.55;
+}
+.shove-ground {
+  bottom: calc(var(--bar) - 3px);
+  height: 6px;
+}
+.shove-ground path {
+  stroke-width: 1.7px;
+}
+.shove-ground .fine {
+  stroke-width: 1px;
+}
+.shove-end {
+  bottom: var(--bar);
+  width: calc(var(--w) * 0.6);
+  margin-inline: calc(var(--w) * -0.3);
+}
+.shove-end.l {
+  left: 0;
+}
+.shove-end.r {
+  right: 0;
+}
+/* the matches so far, shaded with the pen: leaning one way for people, the other for the robot */
+.shove {
+  --bar: 11px;
+}
+.shove-bar {
+  display: flex;
+  height: var(--bar);
+}
+.shove-bar i {
+  position: relative;
+  flex: 0 1 0%;
+  min-width: 0;
+  transition: flex-grow 0.9s var(--ease);
+  color: var(--accent);
+  background: linear-gradient(color-mix(in srgb, currentColor 30%, transparent) 0 0) 0 0 / 100% 82%
+    no-repeat;
+}
+.shove-bar i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  -webkit-mask: var(--ink-0) 0 0 / 66px 16px;
+  mask: var(--ink-0) 0 0 / 66px 16px;
+}
+.shove-bar i:nth-child(2) {
+  color: rgba(242, 240, 234, 0.8);
+  background: none;
+}
+.shove-bar i:nth-child(2)::before {
+  -webkit-mask-image: var(--ink-1);
+  mask-image: var(--ink-1);
+}
+.shove-bar i:last-child {
+  color: var(--bot);
+}
+.shove-bar i:last-child::before {
+  -webkit-mask-image: var(--ink-2);
+  mask-image: var(--ink-2);
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+}
+/* a pen line between the parts that exist */
+.shove-bar i:not(.zero) + i:not(.zero),
+.shove-bar i:not(.zero) + .zero + i:not(.zero) {
+  box-shadow: -1.5px 0 0 var(--ink);
+}
+.page .shove-n {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  margin: var(--s2) max(0px, min(var(--side), 50% - 165px)) 0;
+  max-width: none;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.shove-n span {
+  position: relative;
+}
+.shove-n span:first-child {
+  justify-self: start;
+}
+.shove-n span:last-child {
+  justify-self: end;
+}
+.shove-n b {
+  color: var(--text);
+  font-weight: var(--w-head);
+  font-variant-numeric: tabular-nums;
+}
+/* +1, by hand */
+.shove .shove-plus {
+  position: absolute;
+  left: 100%;
+  top: 0.1em;
+  height: 1.05em;
+  margin-inline: 5px;
+  stroke: var(--accent);
+}
+.shove-n span:last-child .shove-plus {
+  left: auto;
+  right: 100%;
+  stroke: var(--bot);
+}
+.shove-n span:nth-child(2) .shove-plus {
+  stroke: var(--ink);
+}
+.shove-plus path {
+  stroke-dasharray: 1 1.5;
+  animation: ink-line 0.22s ease-out both;
+  animation-delay: calc(var(--n) * 150ms + 250ms);
+}
+/* on the Drive page, as wide as the page */
+.everyone .shove {
+  --w: clamp(104px, 15vw, 190px);
+  --side: calc(var(--w) - 10px);
+  --bar: 15px;
+  margin-top: var(--s4);
+}
+.everyone p {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.everyone b {
+  color: var(--text);
+  font-weight: var(--w-head);
+}
+/* on the card after a match */
+.card-all {
+  --gap: #12141a;
+  margin-top: var(--s4);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+.page .card-all p {
+  margin-top: 0;
+}
+/* the drawing runs to the edges of the card, which cut it off like a frame */
+.card-all .shove {
+  --over: var(--s6);
+  margin: var(--s1) calc(var(--over) * -1) 0;
+  padding-inline: var(--over);
+  overflow-x: clip;
+}
+.page .card-all .card-all-h {
+  color: var(--text);
+  font-weight: var(--w-ui);
+}
+.page .card-all .shove-n {
+  margin-top: var(--s2);
+}
+/* its room is kept, so the buttons stay put when it arrives */
+.page .card-all .card-all-say {
+  min-height: calc(1em * var(--lh-body));
+  margin-top: var(--s2);
+  font-size: var(--fs-small);
+}
+.card-all-say b {
+  color: var(--text);
+  font-weight: var(--w-head);
+  white-space: nowrap;
+}
+.card-all-say svg {
+  width: 10px;
+  height: 9px;
+  margin-left: 5px;
+  fill: var(--accent);
+}
+.card-all-say .down {
+  fill: var(--bot);
+  rotate: 180deg;
+}
+@media (max-width: 520px) {
+  .card-all .shove {
+    --w: 92px;
+    --side: 70px;
+  }
+  .page .card-all .card-all-say {
+    min-height: calc(2em * var(--lh-body));
+  }
+}
+/* short phones: everything closer together, so the card fits */
+@media (max-height: 700px) and (orientation: portrait) {
+  .drive-card:has(.card-all) {
+    padding: var(--s4) var(--s5) var(--s5);
+  }
+  .card-all .shove {
+    --over: var(--s5);
+    --w: 84px;
+    --side: 68px;
+  }
+  .card-all {
+    margin-top: var(--s3);
+    padding-top: var(--s3);
+  }
+  .drive-card:has(.card-all) .cta {
+    margin-top: var(--s3);
+    gap: var(--s2);
+  }
+}
+/* the shortest: the heading makes room for the back button */
+@media (max-height: 600px) and (orientation: portrait) {
+  .page .drive-card:has(.card-all) h2 {
+    padding-left: 36px;
+  }
+}
+/* phones held sideways: the match on the left, everyone on the right */
+@media (max-height: 480px) and (orientation: landscape) {
+  .drive-card:has(.card-all) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--s5);
+    width: min(760px, calc(100% - 2 * var(--s4)));
+  }
+  .drive-card[hidden] {
+    display: none;
+  }
+  .drive-card:has(.card-all) > * {
+    grid-column: 1;
+  }
+  .drive-card > .card-all {
+    grid-area: 1 / 2 / 4 / 3;
+    align-self: center;
+    margin: 0;
+    padding: 0 0 0 var(--s5);
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  .card-all .shove {
+    --over: var(--s5);
+  }
+  .page .card-all .card-all-say {
+    min-height: calc(2em * var(--lh-body));
+  }
+  /* the card is over the clock, and says the time itself */
+  .viewer:has(.card-all) .hud-clock {
+    visibility: hidden;
+  }
+}
+
+/* nobody yet: the robots wait at the middle of an empty bar */
+.shove.none .shove-n {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shove-you,
+  .shove-them,
+  .shove-bar i,
+  .shove :is(.rays, .smoke) path {
+    transition: none !important;
+  }
+  .shove-plus path {
+    animation: none;
+  }
+}

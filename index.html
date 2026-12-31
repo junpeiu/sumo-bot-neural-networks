@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b0d10" />
+<title>Sumo Bot Neural Networks: my network vs {{agents}} AI agents</title>
+<meta name="description" content="A robot sumo neural network I designed myself, against {{agents}} built by AI coding agents, each trained for up to 90 minutes. Watch every match replayed from the real simulation and look inside every network." />
+<meta name="author" content="Junpei Urata" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Sumo Bot Neural Networks" />
+<meta property="og:title" content="Sumo Bot Neural Networks: my network vs {{agents}} AI agents" />
+<meta property="og:description" content="My own robot sumo neural network against {{agents}} built by AI coding agents, each trained for up to 90 minutes. Every match replayed from the real simulation." />
+<meta property="og:image" content="./og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Two sumo robots pushing each other in a ring on an island at dusk." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sumo Bot Neural Networks: my network vs {{agents}} AI agents" />
+<meta name="twitter:description" content="My own robot sumo neural network against {{agents}} built by AI coding agents, each trained for up to 90 minutes. Every match replayed from the real simulation." />
+<meta name="twitter:image" content="./og.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%230b0d10%22 stroke=%22%23ff6a3d%22 stroke-width=%223%22/%3E%3Ccircle cx=%2211%22 cy=%2216%22 r=%223.5%22 fill=%22%23f2f0ea%22/%3E%3Ccircle cx=%2221%22 cy=%2216%22 r=%223.5%22 fill=%22%23ff6a3d%22/%3E%3C/svg%3E" />
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+<link rel="apple-touch-icon" href="./icon-180.png" />
+<link rel="stylesheet" href="./src/styles/base.css" />
+</head>
+<body>
+<a class="skip" href="#app" id="skip">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="#/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" /><circle class="a" cx="11" cy="16" r="3.2" /><circle class="b" cx="21" cy="16" r="3.2" /></svg><span class="brand-name">Sumo Bot <span class="nw">Neural Networks</span></span></a>
+  <nav aria-label="Main">
+    <a href="#/leaderboard"><span class="long">Leaderboard</span><span class="short">Results</span></a>
+    <a href="#/matches">Matches</a>
+    <a href="#/bots">Bots</a>
+    <a href="#/method">Method</a>
+    <a class="extra" href="#/arena">Test arena</a>
+    <a class="nav-drive" href="#/drive">Drive</a>
+  </nav>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+</header>
+<main id="app" tabindex="-1"></main>
+<noscript><style>#app { display: none }</style><div class="page narrow"><h1>Sumo Bot Neural Networks</h1><p class="lede">This site works the matches out in your browser, so it needs JavaScript. Please turn it on and reload.</p></div></noscript>
+<footer class="foot">
+  <figure class="foot-ink" id="foot-ink"></figure>
+  <div class="foot-inner">
+    <div class="foot-id">
+      <p class="foot-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" /><circle class="a" cx="11" cy="16" r="3.2" /><circle class="b" cx="21" cy="16" r="3.2" /></svg>Sumo Bot Neural Networks</p>
+      <p class="foot-note">A personal project: one neural network I designed myself against {{agents}} built by AI coding agents. Every match on this site comes from the real simulation.</p>
+    </div>
+    <nav class="foot-col" aria-labelledby="foot-explore">
+      <p class="foot-h" id="foot-explore">Explore</p>
+      <ul>
+        <li><a class="foot-link" href="#/leaderboard">Leaderboard</a></li>
+        <li><a class="foot-link" href="#/matches">Matches</a></li>
+        <li><a class="foot-link" href="#/bots">Bots</a></li>
+        <li><a class="foot-link" href="#/method">Method</a></li>
+        <li><a class="foot-link" href="#/arena">Test arena</a></li>
+        <li><a class="foot-link" href="#/drive">Drive a robot</a></li>
+      </ul>
+    </nav>
+    <div class="foot-col foot-credit">
+      <p class="foot-h">Built by</p>
+      <p class="foot-who">Junpei Urata</p>
+      <a class="foot-link foot-li" href="https://www.linkedin.com/in/junpei-urata" target="_blank" rel="noopener" aria-label="Junpei Urata on LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" /><path d="M8 10.6V17M12 17v-6.4M12 13.6c0-1.9 1.1-3 2.6-3s2.4 1 2.4 3V17" /><circle class="dot" cx="8" cy="7.3" r="1.1" /></svg>LinkedIn</a>
+      <a class="foot-link foot-li" href="https://github.com/junpeiu/sumo-bot-neural-networks" target="_blank" rel="noopener" aria-label="The code on GitHub (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>GitHub</a>
+    </div>
+  </div>
+  <div class="foot-base"><span>Junpei Urata, 2026 <a href="./credits.txt">Credits</a></span><span id="foot-count" hidden>No cookies. Page views and matches are counted, with nothing about who you are.</span><button type="button" class="foot-top" id="foot-top">Back to the top</button></div>
+</footer>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

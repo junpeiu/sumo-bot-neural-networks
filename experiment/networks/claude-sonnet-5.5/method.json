@@ -1,0 +1,14 @@
+{
+  "summary": "The bot is a small 15-32-32-2 tanh network found by evolution strategies in a league of three independently evolving species. Each generation, 96 mirrored random variations of the current weights played 16 matches each, against practice bots and against old and current networks from all three species, and the weights moved toward the variations that scored best. The final network was the best of 48 saved checkpoints in a development-seed round-robin.",
+  "details": [
+    { "label": "Algorithm", "value": "OpenAI-style evolution strategies: antithetic Gaussian perturbations, centred-rank fitness, Adam optimiser (learning rate 0.02), three species updated in rotation (3,357 updates in total, about 1,119 per species)." },
+    { "label": "Candidates per generation", "value": "96 (48 mirrored pairs), each played both sides against 8 opponents = 16 matches per candidate, 1,536 matches per generation, with the same start seeds for every candidate." },
+    { "label": "Trained against", "value": "Each generation: 2 practice bots (Dummy 10%, Charger/Circler/Guardian 30% each), the species' own current network, 2 of its own older checkpoints, and 3 networks (current or old) from the other two species. Training seeds only." },
+    { "label": "What it is rewarded for", "value": "Win +1 plus up to +0.3 for winning fast; loss -1 minus up to 0.3 for losing fast; draw 0.35 x average (opponent distance from centre minus own, relative to ring radius), so a draw is only worth something for holding the centre." },
+    { "label": "Self-play", "value": "Yes: league self-play against the species' own past and present networks and against two other independently evolving species, plus the practice bots. Checkpoints are saved every 8 updates." },
+    { "label": "How the final network was picked", "value": "48 checkpoints (the latest and an even spread of older ones from all three species) played a round-robin on development seeds, then the top 6 played the top 14 on fresh development seeds. Score = 0.55 x points against networks + 0.30 x mean points against practice bots + 0.15 x worst practice bot. Checkpoint 1119 of the 15-32-32-2 species won." },
+    { "label": "Workers", "value": "10 worker threads (Node worker_threads) on one machine, plus an idle coordinator thread." }
+  ],
+  "network": "15-32-32-2",
+  "trainingMinutes": 80.5
+}

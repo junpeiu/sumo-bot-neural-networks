@@ -1,0 +1,174 @@
+--- final-brain/core.ts	2026-11-16 02:22:26
++++ competitors/junpei/core.ts	2026-11-16 02:36:59
+@@ -1,7 +1,7 @@
+ /** Junpei's final brain: a small temporal actor, using only the arena's sensors. */
+-import {Simulation,POLICIES,random,ringRadius,type Network,type Policy} from '../src/simulation.ts';
+-import {SensorMemory,MEMORY_VERSION} from '../src/temporal.ts';
+-import {fastPolicy,pack,unpack} from '../scripts/compact-core.ts';
++import {Simulation,POLICIES,random,ringRadius,type Network,type Policy} from '../../src/simulation.ts';
++import {SensorMemory,MEMORY_VERSION} from '../../src/temporal.ts';
++import {fastPolicy,pack,unpack} from '../../scripts/compact-core.ts';
+ export {pack};
+ export const SIZES=[36,32,32,2];
+ export const DIM=2306;
+--- final-brain/pool.ts	2026-11-16 02:22:26
++++ competitors/junpei/pool.ts	2026-11-16 02:37:03
+@@ -1,10 +1,10 @@
+ import {Worker} from 'node:worker_threads';
+-import type {Network} from '../src/simulation.ts';
++import type {Network} from '../../src/simulation.ts';
+ import type {Task,Result} from './core.ts';
+ export type Job={model:Network;opponents:Record<string,Network|string>;tasks:Task[];collect?:boolean};
+ export class Pool{
+  private workers:Worker[];
+- constructor(count:number){if(!Number.isInteger(count)||count<1||count>8)throw Error('Use 1–8 workers');this.workers=Array.from({length:count},()=>new Worker(new URL('./worker.ts',import.meta.url)));}
++ constructor(count:number){if(!Number.isInteger(count)||count<1||count>10)throw Error('Use 1–10 workers');this.workers=Array.from({length:count},()=>new Worker(new URL('./worker.ts',import.meta.url)));}
+  async run(jobs:Job[],stopping=()=>false):Promise<Result[][]>{
+   const output:Result[][]=new Array(jobs.length);let cursor=0;
+   await Promise.all(this.workers.map(async worker=>{
+--- final-brain/worker.ts	2026-11-16 02:22:26
++++ competitors/junpei/worker.ts	2026-11-16 02:37:05
+@@ -1,6 +1,6 @@
+ import {parentPort} from 'node:worker_threads';
+ import {play,type Task} from './core.ts';
+-import type {Network} from '../src/simulation.ts';
++import type {Network} from '../../src/simulation.ts';
+ parentPort!.on('message',(job:{model:Network;opponents:Record<string,Network|string>;tasks:Task[];collect?:boolean})=>{
+  try{parentPort!.postMessage({results:job.tasks.map(t=>play(job.model,job.opponents[t.opponent],t,job.collect))});}
+  catch(error){parentPort!.postMessage({error:String(error)});}
+--- final-brain/train.ts	2026-11-16 02:22:26
++++ competitors/junpei/train.ts	2026-11-16 02:38:47
+@@ -2,15 +2,26 @@
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import {createHash} from 'node:crypto';
+-import {random,type Network} from '../src/simulation.ts';
+-import {normal,centeredRanks} from '../scripts/compact-core.ts';
++import {random,type Network} from '../../src/simulation.ts';
++import {normal,centeredRanks} from '../../scripts/compact-core.ts';
+ import {DIM,modelFrom,pack,summarize,tasks,type Row,type Task} from './core.ts';
+ import {Pool,type Job} from './pool.ts';
+-const folder=path.resolve(import.meta.dirname,'../runs/final-brain-v1');
++// RETRAIN CHANGE 4 (files): everything is written into competitors/junpei/. SUMO_RUN_DIR
++// only redirects short trials into a subfolder so they cannot touch the official run.
++const folder=path.resolve(process.env.SUMO_RUN_DIR??import.meta.dirname);fs.mkdirSync(folder,{recursive:true});
+ const read=(name:string)=>JSON.parse(fs.readFileSync(path.join(folder,name),'utf8'));
+ const save=(name:string,value:unknown)=>{const dest=path.join(folder,name);fs.writeFileSync(dest+'.pending',JSON.stringify(value));fs.renameSync(dest+'.pending',dest);};
++// RETRAIN CHANGE 3 (seeds): ranges come from reservation.json. The final and doNotUse ranges are never read here.
++const reservation=JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname,'../../reservation.json'),'utf8'));
++const [trainingFirst,trainingLast]:[number,number]=reservation.training,[developmentFirst,developmentLast]:[number,number]=reservation.development;
++// RETRAIN CHANGE 5 (time): wall-clock deadline. The clock is anchored to the first launch,
++// so a restart cannot extend it. Work stops a little early so the save finishes inside the limit.
++const clockFile=path.join(folder,'run-clock.json');
++if(!fs.existsSync(clockFile))fs.writeFileSync(clockFile,JSON.stringify({started:Date.now(),startedIso:new Date().toISOString(),deadlineMinutes:Number(process.env.SUMO_DEADLINE_MINUTES??90)}));
++const clock:{started:number;deadlineMinutes:number}=JSON.parse(fs.readFileSync(clockFile,'utf8'));
++const deadline=clock.started+clock.deadlineMinutes*60000-Number(process.env.SUMO_STOP_MARGIN_SECONDS??30)*1000,expired=()=>Date.now()>=deadline;
+ let signal=false;process.on('SIGINT',()=>signal=true);process.on('SIGTERM',()=>signal=true);
+-const stopping=()=>signal||fs.existsSync(path.join(folder,'STOP'));
++const stopping=()=>signal||expired()||fs.existsSync(path.join(folder,'STOP'));
+ if(stopping())process.exit(0);
+ if(fs.existsSync(path.join(folder,'selection-lock.json')))throw Error('This version is frozen; create a new experiment for further training.');
+ const pidfile=path.join(folder,'trainer.pid');
+@@ -22,21 +33,21 @@
+ fs.writeFileSync(pidfile,String(process.pid));
+ const workerCount=Number(process.env.SUMO_WORKERS??6),directions=24,pool=new Pool(workerCount);
+ const scripts={Dummy:'Dummy',Charger:'Charger',Circler:'Circler',Guardian:'Guardian'};
+-const teachers:Record<string,Network>={};for(const name of ['Original','Recovery','Adaptive','Compact'])teachers[name]=read(`teachers/${name}.json`);
+-const allOpponents={...scripts,...teachers};
+-const manifest=read('manifest.json');
+-for(const name of Object.keys(teachers)){
+- const bytes=fs.readFileSync(path.join(folder,'teachers',name+'.json'));
+- if(createHash('sha256').update(bytes).digest('hex')!==manifest.provenance[name].sha256)throw Error(`Teacher snapshot changed: ${name}`);
+-}
+-const sourceFiles=['core.ts','pool.ts','worker.ts','train.ts','../scripts/compact-core.ts','../src/simulation.ts','../src/temporal.ts','../src/recovery.ts','../src/opening.ts'];
++// RETRAIN CHANGE 2 (opponents): the four teacher networks (Original, Recovery, Adaptive, Compact)
++// and their manifest check are removed. The four arena scripts remain, plus Self and History in training.
++const allOpponents={...scripts};
++const sourceFiles=['core.ts','pool.ts','worker.ts','train.ts','../../scripts/compact-core.ts','../../src/simulation.ts','../../src/temporal.ts','../../src/recovery.ts','../../src/opening.ts'];
+ fs.appendFileSync(path.join(folder,'sessions.jsonl'),JSON.stringify({started:new Date().toISOString(),node:process.version,
+  sources:Object.fromEntries(sourceFiles.map(file=>[file,createHash('sha256').update(fs.readFileSync(path.resolve(import.meta.dirname,file))).digest('hex')]))})+'\n');
+ type Line={name:string;theta:number[];m:number[];v:number[];steps:number};
+-const line=(name:string,file:string):Line=>({name,theta:Array.from(pack(read(file))),m:Array(DIM).fill(0),v:Array(DIM).fill(0),steps:0});
++// RETRAIN CHANGE 1 (random start): no teacher, initial or distilled brains. Each learning line starts
++// from its own seeded small random weights (every weight and bias ~ normal × 0.1); the distillation step is dropped.
++const initialScale=.1,initialSeeds=[20261116,20261117];
++const line=(name:string,seed:number):Line=>{const rng=random(seed);return {name,theta:Array.from({length:DIM},()=>initialScale*normal(rng)),m:Array(DIM).fill(0),v:Array(DIM).fill(0),steps:0};};
+ let state=fs.existsSync(path.join(folder,'state.json'))?read('state.json'):{generation:0,trainingGames:0,developmentGames:0,promotions:0,
+- validationIndex:0,lastPromotion:0,lines:[line('compact inheritance','initial-brain.json'),line('teacher distillation','distilled-brain.json')],hardCases:[],initialized:false};
+-let champion:Network=fs.existsSync(path.join(folder,'champion-brain.json'))?read('champion-brain.json'):read('initial-brain.json');
++ validationIndex:0,lastPromotion:0,lines:[line('random start A',initialSeeds[0]),line('random start B',initialSeeds[1])],hardCases:[],initialized:false};
++// The first champion is the first line's random start, as his first champion was the first line's starting brain.
++let champion:Network=fs.existsSync(path.join(folder,'champion-brain.json'))?read('champion-brain.json'):modelFrom(state.lines[0].theta);
+ function status(phase:string,extra={}){save('status.json',{phase,pid:process.pid,updated:new Date().toISOString(),generation:state.generation,
+  trainingGames:state.trainingGames,developmentGames:state.developmentGames,promotions:state.promotions,parameters:DIM,workers:workerCount,
+  finalTest:'unopened',...extra});}
+@@ -61,8 +72,8 @@
+  candidate:a,incumbent:b,scoreGain:a.score-b.score,pairedLower90:boot[50],regressions};
+ }
+ async function validate(){
+- state.validationIndex++;const seed=2100000000+state.validationIndex*4096;
+- if(seed+2048>=2999999999)throw Error('Development seeds exhausted');
++ state.validationIndex++;const seed=developmentFirst+state.validationIndex*4096;
++ if(seed+4095>developmentLast)throw Error('Development seeds exhausted');
+  status('validating',{validationIndex:state.validationIndex});
+  const entrants=state.lines.flatMap((l:Line & {discovery?:number[]})=>[
+   {name:l.name,model:modelFrom(l.theta)},...(l.discovery?[{name:l.name+' / discovered mutation',model:modelFrom(l.discovery)}]:[])]);
+@@ -104,8 +115,9 @@
+  state.hardCases=reports.at(-1)!.filter(r=>r.outcome<=0).slice(0,96).map(({opponent,seed,slot,scenario,count})=>({opponent,seed,slot,scenario,count}));
+  const stress:Task[]=[];
+  for(const scenario of ['contact','edge','late'] as const)for(let slot=0;slot<2;slot++)stress.push({opponent:'Guardian',seed:seed+2048+slot,slot,scenario,count:2});
+- for(const count of [4,6] as const)for(let slot=0;slot<count;slot++)stress.push({opponent:'Compact',seed:seed+2100+slot,slot,scenario:'normal',count});
+- const [robustness]=await evaluate([champion],allOpponents,stress);
++ // RETRAIN CHANGE 2: Self (the current champion) replaces Compact as the multi-bot stress opponent.
++ for(const count of [4,6] as const)for(let slot=0;slot<count;slot++)stress.push({opponent:'Self',seed:seed+2100+slot,slot,scenario:'normal',count});
++ const [robustness]=await evaluate([champion],{...allOpponents,Self:champion},stress);
+  const report={generation:state.generation,seed,evaluatedModels,lines:gates.map((g:any,i:number)=>({line:entrants[i].name,...g})),confirmed,promoted:accepted,steppingStone,
+  robustness:summarize(robustness),robustnessRows:robustness,finalTest:'unopened'};
+  save('last-evaluation.json',report);fs.appendFileSync(path.join(folder,'validation.jsonl'),JSON.stringify(report)+'\n');
+@@ -113,6 +125,10 @@
+  state.initialized=true;checkpoint();status('validation complete',{report:'last-evaluation.json'});
+ }
+ const maxGenerations=Number(process.env.SUMO_MAX_GENERATIONS??0);
++// RETRAIN CHANGE 5: record why and when the run stopped (logging only).
++const finish=()=>{const stop={reason:expired()?'wall-clock deadline':signal?'signal':fs.existsSync(path.join(folder,'STOP'))?'STOP file':'generation limit',
++ elapsedMinutes:(Date.now()-clock.started)/60000,deadlineMinutes:clock.deadlineMinutes};
++ console.log(JSON.stringify({stopped:stop,generation:state.generation,promotions:state.promotions,validations:state.validationIndex,trainingGames:state.trainingGames,developmentGames:state.developmentGames}));return stop;};
+ try{
+  if(!fs.existsSync(path.join(folder,'champion-brain.json')))save('champion-brain.json',{...champion,name:'Junpei Final v1 — initial baseline'});
+  if(!state.initialized)await validate();
+@@ -123,14 +139,16 @@
+   const models=noise.flatMap(e=>[1,-1].map(sign=>modelFrom(Float64Array.from(theta,(v,j)=>v+sign*sigma*e[j]))));
+   models.push(modelFrom(theta));
+   const hallFiles=fs.readdirSync(folder).filter(f=>/^hall-\d+\.json$/.test(f));
+-  const historic=hallFiles.length?read(hallFiles[Math.floor(rng()*hallFiles.length)]):teachers.Compact;
++  // RETRAIN CHANGE 2: before the first promotion History is the current champion (was Compact).
++  const historic=hallFiles.length?read(hallFiles[Math.floor(rng()*hallFiles.length)]):champion;
+   const opponents:Record<string,Network|string>={...allOpponents,Self:champion,History:historic};
+-  const seed=100000000+Math.floor(rng()*799990000),names=['Dummy','Charger','Circler','Guardian','Original','Recovery','Adaptive','Compact','Self','History'];
++  // RETRAIN CHANGES 2 and 3: training seeds from the reserved training range (same 10,000-seed
++  // head-room as his 799,990,000 span); the four teacher names are gone from the opponent list.
++  const seed=trainingFirst+Math.floor(rng()*(trainingLast-trainingFirst+1-10000)),names=['Dummy','Charger','Circler','Guardian','Self','History'];
+   const todo=names.flatMap((opponent,i)=>[0,1].map(slot=>({opponent,seed:seed+i,slot,scenario:'normal' as const,count:2 as const})));
+-  // All four predecessors appear every generation: beating the compact parent
+-  // alone must not pull learning toward stalemates against the larger teachers.
+   const scenario=(['contact','edge','late'] as const)[generation%3];
+-  const practice:Task[]=[...todo,...[0,1].map(slot=>({opponent:generation%2?'Guardian':'Compact',seed:seed+30,slot,scenario,count:2 as const}))];
++  // RETRAIN CHANGE 2: Self replaces Compact as the sparring opponent in the practice scenarios.
++  const practice:Task[]=[...todo,...[0,1].map(slot=>({opponent:generation%2?'Guardian':'Self',seed:seed+30,slot,scenario,count:2 as const}))];
+   if(state.hardCases.length&&generation%3===0)practice.push(state.hardCases[Math.floor(rng()*state.hardCases.length)]);
+   if(generation%6===0)practice.push({opponent:'History',seed:seed+40,slot:generation%4,scenario:'normal',count:4});
+   status('evolving',{nextGeneration:generation,line:learner.name,sigma,population:models.length});
+@@ -151,8 +169,11 @@
+    learner.theta=Array.from(pack(champion),(v:number)=>v+.04*normal(rng));learner.m.fill(0);learner.v.fill(0);learner.steps=0;
+   }
+   checkpoint();status('generation complete',{line:learner.name,trainingFitness:fitness.at(-1)});
++  // Logging only: one line per generation for the run record.
++  fs.appendFileSync(path.join(folder,'generations.jsonl'),JSON.stringify({generation,line:learner.name,sigma,games:practice.length*models.length,
++   trainingFitness:fitness.at(-1),bestFitness:fitness[best],minutes:(Date.now()-clock.started)/60000})+'\n');
+   if(generation%20===0)await validate();
+  }
+- status('stopped');
+-}catch(error){checkpoint();if(String(error)==='Error: STOP')status('stopped');else{status('error',{error:String(error)});throw error;}}
++ status('stopped',finish());
++}catch(error){checkpoint();if(String(error)==='Error: STOP')status('stopped',finish());else{status('error',{error:String(error)});throw error;}}
+ finally{await pool.close();fs.writeFileSync(pidfile,'0');}

@@ -1,0 +1,35 @@
+{
+  "summary": "Eight neural networks began with random weights and first learned pursuit and edge recovery from synthetic sensor examples. Evolution then selected mutations by match results against practice bots, current rivals, and past versions, with development matches choosing the final network.",
+  "details": [
+    {
+      "label": "Algorithm",
+      "value": "Adam imitation initialization, then eight parallel elitist evolution strategies with adaptive mutation scales and historical self-play."
+    },
+    {
+      "label": "Candidates per generation",
+      "value": "256: 8 populations of 32, each retaining its parent."
+    },
+    {
+      "label": "Trained against",
+      "value": "Charger, Guardian, Circler, and only this entry’s own neural networks."
+    },
+    {
+      "label": "What it is rewarded for",
+      "value": "Primarily wins; small additional terms favor safer radial position and engagement."
+    },
+    {
+      "label": "Self-play",
+      "value": "Current champion, another evolving population, and an archive of previous own networks; both sides and changing training seeds."
+    },
+    {
+      "label": "How the final network was picked",
+      "value": "Development round-robin scores weighted 75% own-network opponents and 25% practice opponents; historical candidate screening followed by 128 development seeds from both sides."
+    },
+    {
+      "label": "Workers",
+      "value": "8 worker threads, at most 8 simultaneous match-evaluation workers."
+    }
+  ],
+  "network": "15-40-2",
+  "trainingMinutes": 88.96666666666667
+}

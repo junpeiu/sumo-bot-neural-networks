@@ -1,0 +1,12 @@
+import os from 'node:os';
+import {execFileSync} from 'node:child_process';
+import {writeFileSync,readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const snapshot=()=>os.cpus().reduce((s,c)=>({idle:s.idle+c.times.idle,total:s.total+Object.values(c.times).reduce((a,b)=>a+b,0)}),{idle:0,total:0});
+const a=snapshot();await new Promise(r=>setTimeout(r,3000));const b=snapshot();
+const idle=(b.idle-a.idle)/(b.total-a.total),battery=execFileSync('pmset',['-g','batt'],{encoding:'utf8'}),ac=battery.includes("'AC Power'");
+const dir=new URL('../../',import.meta.url),manifest=JSON.parse(readFileSync(new URL('arena-manifest.json',dir),'utf8')).sha256;const sourceHashes=Object.fromEntries(Object.keys(manifest).map(name=>[name,createHash('sha256').update(readFileSync(new URL('src/'+name,dir))).digest('hex')]));
+const sourceIntact=Object.keys(manifest).every(name=>manifest[name]===sourceHashes[name]);
+const codeHashes=Object.fromEntries(['core.ts','learn.ts','worker.ts','train.ts'].map(name=>[name,createHash('sha256').update(readFileSync(new URL('./'+name,import.meta.url))).digest('hex')]));
+const result={sourceHashes,sourceIntact,codeHashes,checkedAt:new Date().toISOString(),idleFraction:idle,acPower:ac,battery,logicalCPUs:os.cpus().length,allowedWorkers:8,pass:idle>=.8&&ac&&sourceIntact};
+writeFileSync(new URL('./preflight.json',import.meta.url),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));if(!result.pass)process.exitCode=1;

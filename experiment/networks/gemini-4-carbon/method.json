@@ -1,0 +1,35 @@
+{
+  "summary": "Evolved from random weights using a 4-island 2-stage racing neuro-genetic co-evolutionary league with coupled hidden-neuron mutations, heavy-tailed Cauchy jumps, neuron-wise cross-island crossover, and directional momentum extrapolation. Four distinct islands (Apex generalist, Vanguard flank/knockout specialist, Matador counter-puncher, and Sentinel shrink-ring specialist) co-evolved against the four practice policies and a mirrored Prioritized Fictitious Self-Play Hall-of-Fame archive, followed by surgical elitist tournament polish.",
+  "details": [
+    {
+      "label": "Algorithm",
+      "value": "Two-stage Successive-Halving Racing Neuro-Genetic League (coupled hidden-neuron reflex mutation + Cauchy jumps + neuron crossover + directional line-search) -> Surgical Elitist Tournament Polish"
+    },
+    {
+      "label": "Candidates per generation",
+      "value": "Phase 1: 60 screened -> 10 deep-verified finalists/gen across 579 generations (1,088,800 matches); Phase 2: 50 surgical candidates/gen across 47 generations (150,400 matches)"
+    },
+    {
+      "label": "Trained against",
+      "value": "The 4 POLICIES bots (PFSP-weighted), 4 live co-evolving neural islands (plus their exact bilateral mirror twins), and a PFSP Hall-of-Fame archive of up to 120 historical own-network snapshots"
+    },
+    {
+      "label": "What it is rewarded for",
+      "value": "Minimax-robust match score (72% weighted mean + 28% worst-quartile opponent CVaR floor) combining fast knockouts (+100 + speed bonus), contact-linked radial ring dominance, and flanking contact momentum"
+    },
+    {
+      "label": "Self-play",
+      "value": "4-island adversarial co-evolution + bilateral mirror twin archiving + Prioritized Fictitious Self-Play (quadratic weighting toward hardest opponents) + 20% shrinking-ring endgame curriculum"
+    },
+    {
+      "label": "How the final network was picked",
+      "value": "Highest minimax-balanced composite score (50% head-to-head neural gauntlet + 30% practice policies + 20% worst-quartile opponent floor) on held-out development seeds with strict elitist gating"
+    },
+    {
+      "label": "Workers",
+      "value": "10 Node worker_threads"
+    }
+  ],
+  "network": "15-64-48-32-2",
+  "trainingMinutes": 86.4
+}

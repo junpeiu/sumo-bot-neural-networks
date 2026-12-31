@@ -1,0 +1,14 @@
+{
+  "summary": "Junpei's design, retrained from small random weights with an evolution strategy: each generation tries 24 random weight changes in both directions, ranks the 49 networks by match results and takes an Adam step. Two learning lines take turns and spar with the arena scripts, the current champion and past champions. Every 20 generations a guarded check on fresh seeds decides whether a candidate replaces the champion.",
+  "details": [
+    { "label": "Algorithm", "value": "Antithetic evolution strategy with centered ranks and Adam (learning rate 0.012), sigma cycling through 0.025, 0.055, 0.10 and 0.18, over two alternating learning lines; stalled lines restart near the champion" },
+    { "label": "Candidates per generation", "value": "49 (24 antithetic pairs plus the unperturbed line)" },
+    { "label": "Trained against", "value": "Dummy, Charger, Circler, Guardian, the current champion (Self) and a past champion (History), plus contact, edge and late-match scenarios, replayed hard cases and four-bot matches" },
+    { "label": "What it is rewarded for", "value": "Win 1 plus a small speed bonus, draw −0.25, loss −1" },
+    { "label": "Self-play", "value": "Yes: the current champion and up to 12 past champions" },
+    { "label": "How the final network was picked", "value": "The deployment champion when the 90-minute deadline hit. It was promoted at generation 5,920 after passing a check on 8 seeds and a confirmation on 32 more, with a paired-bootstrap gate, no per-opponent drop over 0.10 and no rise in losses over 0.03" },
+    { "label": "Workers", "value": "10" }
+  ],
+  "network": "36-32-32-2",
+  "trainingMinutes": 89.5
+}
