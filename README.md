@@ -26,7 +26,7 @@ npm install
 npm run dev
 ```
 
-`npm run build` makes a static site in `dist/`, which any static host can serve. Set `SITE_URL` to the site's address when you build, so that link previews work. Vercel fills it in by itself.
+`npm run build` makes a static site in `dist/`, which any static host can serve. Link previews point at the published site; set `SITE_URL` when you build to use your own address. Vercel fills it in by itself.
 
 ## Check the results
 
